@@ -52,7 +52,7 @@ export function Navigation() {
           <span className="h-8 w-8 shrink-0 sm:h-10 sm:w-10">
             <Logo />
           </span>
-          <span className="font-serif text-lg font-semibold tracking-tight leading-none sm:text-2xl">
+          <span className="font-display text-lg font-semibold tracking-tight leading-none sm:text-2xl">
             {SITE_CONFIG.name}
           </span>
         </Link>

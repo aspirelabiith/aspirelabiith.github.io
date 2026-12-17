@@ -51,7 +51,7 @@ export default function PositionsPage() {
                 key={position.title}
                 className="rounded-xl border border-dashed border-border p-5 sm:p-6"
               >
-                <h3 className="font-serif text-lg text-muted-foreground line-through decoration-muted-foreground/50">
+                <h3 className="font-display text-lg text-muted-foreground line-through decoration-muted-foreground/50">
                   {position.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -101,7 +101,7 @@ function OpenPosition({ position }: { position: Position }) {
         />
       )}
       <div className="flex flex-1 flex-col">
-        <h3 className="font-serif text-2xl sm:text-[1.75rem] tracking-tight leading-snug">
+        <h3 className="font-display text-2xl sm:text-[1.75rem] tracking-tight leading-snug">
           {position.title}
         </h3>
         <p className="mt-3 leading-relaxed text-foreground/80">

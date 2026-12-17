@@ -9,7 +9,7 @@ export function PageWrapper({ children }: { children: React.ReactNode }) {
 export function PageHeader({ title }: { title: string }) {
   return (
     <header className="mb-12 sm:mb-16 max-w-2xl">
-      <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight leading-[1.1]">
+      <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-tight leading-[1.1]">
         {title}
       </h1>
     </header>
@@ -26,7 +26,7 @@ export function SectionHeading({
   return (
     <h2
       id={id}
-      className="font-serif text-2xl sm:text-[1.75rem] font-normal tracking-tight mb-6 sm:mb-8"
+      className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight mb-6 sm:mb-8"
     >
       {children}
     </h2>

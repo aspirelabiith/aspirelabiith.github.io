@@ -68,7 +68,7 @@ export default async function PublicationDetailPage({
       </Link>
 
       <header className="mt-6 mb-12 max-w-4xl">
-        <h1 className="font-serif text-3xl sm:text-[2.5rem] font-normal tracking-tight leading-[1.15]">
+        <h1 className="font-display text-3xl sm:text-[2.5rem] font-normal tracking-tight leading-[1.15]">
           {publication.title}
         </h1>
         <p className="mt-6 text-lg leading-relaxed">{publication.authors}</p>
@@ -94,10 +94,10 @@ export default async function PublicationDetailPage({
       >
         <div className="max-w-[38rem]">
           <section aria-labelledby="abstract">
-            <h2 id="abstract" className="font-serif text-xl italic mb-3">
+            <h2 id="abstract" className="font-display text-xl italic mb-3">
               Abstract
             </h2>
-            <p className="prose-serif">
+            <p className="prose-reading">
               {abstract || "The abstract for this paper is not available yet."}
             </p>
           </section>

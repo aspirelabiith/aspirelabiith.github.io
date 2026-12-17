@@ -30,7 +30,7 @@ function ProjectEntry({ project }: { project: Project }) {
     <li className="entry-card space-y-1">
       <p className="meta">{project.duration}</p>
       <div className="min-w-0">
-        <p className="font-serif text-xl sm:text-[1.375rem] leading-snug">
+        <p className="font-display text-xl sm:text-[1.375rem] leading-snug">
           {project.title}
         </p>
         <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-[0.9375rem]">

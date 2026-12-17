@@ -20,6 +20,7 @@ export const NAV_ITEMS = [
   { title: "Projects", url: "/projects" },
   { title: "Positions", url: "/positions" },
   { title: "News", url: "/news" },
+  { title: "Visit", url: "/visit" },
 ] as const;
 
 export const SOCIAL_LINKS = [

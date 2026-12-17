@@ -48,7 +48,7 @@ export function NewsList({
           </time>
           <div className="mt-1">
             <h3
-              className={`font-serif leading-snug ${
+              className={`font-display leading-snug ${
                 compact ? "text-xl" : "text-2xl"
               } ${item.closed ? "text-muted-foreground" : ""}`}
             >

@@ -1,4 +1,3 @@
-import { Mail } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
@@ -14,6 +13,7 @@ import {
   alumni,
 } from "@/data/people";
 import { Disclosure } from "@/components/disclosure";
+import { LinkRow, ObfuscatedEmail } from "@/components/contact";
 
 export const metadata = createMetadata({
   title: "Research Team - ASPIRE Lab IIT Hyderabad",
@@ -52,7 +52,7 @@ function Portrait({ image, name }: { image?: StaticImageData; name: string }) {
       ) : (
         <div
           aria-hidden
-          className="flex h-full w-full items-center justify-center font-serif text-5xl text-muted-foreground/70"
+          className="flex h-full w-full items-center justify-center font-display text-5xl text-muted-foreground/70"
         >
           {getInitials(name)}
         </div>
@@ -67,32 +67,6 @@ const LINK_LABELS: [keyof MemberLinks, string][] = [
   ["github", "GitHub"],
   ["linkedin", "LinkedIn"],
 ];
-
-function LinkRow({
-  links,
-  className = "",
-}: {
-  links: [string, string | undefined][];
-  className?: string;
-}) {
-  const present = links.filter((l): l is [string, string] => Boolean(l[1]));
-  if (present.length === 0) return null;
-  return (
-    <p className={`flex flex-wrap gap-x-4 gap-y-1 ${className}`}>
-      {present.map(([label, href]) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link"
-        >
-          {label}
-        </a>
-      ))}
-    </p>
-  );
-}
 
 function Member({
   name,
@@ -113,7 +87,7 @@ function Member({
     <li className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <Portrait image={image} name={name} />
       <div className="flex flex-1 flex-col items-center px-3 pt-3.5 pb-4 text-center">
-        <p className="font-serif text-[1.0625rem] font-semibold leading-snug">
+        <p className="font-display text-[1.0625rem] font-semibold leading-snug">
           {name}
         </p>
         <div className="mt-1.5 space-y-0.5">
@@ -162,7 +136,7 @@ export default function PeoplePage() {
                   <Portrait image={person.image} name={person.name} />
                 </div>
                 <div>
-                  <p className="font-serif text-3xl tracking-tight">
+                  <p className="font-display text-3xl tracking-tight">
                     {person.name}
                   </p>
                   <p className="mt-1 text-muted-foreground">{person.role}</p>
@@ -173,20 +147,10 @@ export default function PeoplePage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 flex items-center justify-center gap-2 text-[0.9375rem] sm:justify-start">
-                    <Mail
-                      aria-hidden="true"
-                      className="h-4 w-4 shrink-0 text-muted-foreground"
-                    />
-                    <span className="sr-only">Email: </span>
-                    {/* Reversed in the source and flipped back by CSS, to deter scrapers. */}
-                    <span
-                      className="break-all"
-                      style={{ unicodeBidi: "bidi-override", direction: "rtl" }}
-                    >
-                      {person.email}
-                    </span>
-                  </p>
+                  <ObfuscatedEmail
+                    email={person.email}
+                    className="mt-6 justify-center sm:justify-start"
+                  />
                   <LinkRow
                     className="mt-2 justify-center text-[0.9375rem] sm:justify-start"
                     links={[
@@ -202,7 +166,7 @@ export default function PeoplePage() {
             ))}
           </div>
           <aside className="self-start max-w-2xl rounded-xl border border-border bg-card p-6">
-            <h3 className="font-serif text-xl">Prospective students</h3>
+            <h3 className="font-display text-xl">Prospective students</h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
               PhD scholars are admitted through the{" "}
               <a

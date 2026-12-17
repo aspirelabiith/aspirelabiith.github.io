@@ -32,7 +32,7 @@ export function Disclosure({
           aria-expanded={open}
           aria-controls={id}
           onClick={() => setOpen((o) => !o)}
-          className="flex w-full cursor-pointer items-baseline justify-between gap-4 text-left font-serif text-2xl tracking-tight sm:text-[1.75rem]"
+          className="flex w-full cursor-pointer items-baseline justify-between gap-4 text-left font-display text-2xl tracking-tight sm:text-[1.75rem]"
         >
           {title}
           <span className="inline-flex items-center gap-1.5 font-sans text-sm text-muted-foreground">

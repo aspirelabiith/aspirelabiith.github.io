@@ -119,12 +119,18 @@ export function Footer() {
               <br />
               {SITE_CONFIG.address.line4}
             </address>
+            <Link
+              href="/visit"
+              className="inline-block text-xs sm:text-sm text-primary hover:underline underline-offset-4"
+            >
+              How to visit us
+            </Link>
           </div>
         </div>
 
         {/* Bottom copyright bar */}
         <div className="border-t border-gray-300 dark:border-gray-700 pt-4 sm:pt-6 md:pt-8 mt-6 sm:mt-8 md:mt-10 lg:mt-12 flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-4 text-center">
-          <p className="text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 order-2 sm:order-1">
+          <p className="text-xs text-muted-foreground order-2 sm:order-1">
             &copy; {currentYear}{" "}
             <span className="font-semibold">{SITE_CONFIG.name}</span>. All
             rights reserved <span className="hidden sm:inline">|</span>
@@ -153,7 +159,7 @@ export function Footer() {
               Arka
             </a>
           </p>
-          <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-500 order-1 sm:order-2">
+          <p className="text-xs text-muted-foreground order-1 sm:order-2">
             Inventing and Innovating in Technology for Humanity (IITH)
             <span className="hidden sm:inline"> - </span>
             <span className="sm:hidden">

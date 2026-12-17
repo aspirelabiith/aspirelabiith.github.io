@@ -38,7 +38,9 @@ export default function PublicationsPage() {
         <ul className="grid gap-6 md:grid-cols-2">
           {patents.map((patent) => (
             <li key={patent.appNo} className="entry-card">
-              <p className="font-serif text-xl leading-snug">{patent.title}</p>
+              <p className="font-display text-xl leading-snug">
+                {patent.title}
+              </p>
               <p className="mt-2 text-[0.9375rem] leading-relaxed">
                 {patent.inventors}
               </p>

@@ -110,7 +110,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto grid w-full max-w-[88rem] items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:min-h-[calc(100svh-73px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:px-10">
       <div className="text-center lg:text-left">
-        <h1 className="font-serif text-4xl font-normal tracking-tight sm:text-5xl">
+        <h1 className="font-display text-4xl font-normal tracking-tight sm:text-5xl">
           Error 404: <br className="hidden sm:block" />
           No route to this page!
         </h1>

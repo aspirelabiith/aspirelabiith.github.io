@@ -7,7 +7,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-figtree);
-  --font-serif: var(--font-figtree);
+  --font-display: var(--font-figtree);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -143,9 +143,9 @@
   figcaption {
     text-wrap: pretty;
   }
-  /* Display text (the font-serif utility) defaults to a medium weight;
+  /* Display text (the font-display utility) defaults to a medium weight;
      explicit weight utilities (font-light, font-normal) still win. */
-  :where(.font-serif) {
+  :where(.font-display) {
     font-weight: 500;
     letter-spacing: -0.01em;
   }
@@ -188,13 +188,13 @@
     color: var(--muted-foreground);
   }
 
-  /* Long-form serif reading text. */
-  .prose-serif {
+  /* Long-form reading text. */
+  .prose-reading {
     font-family: var(--font-figtree), system-ui, sans-serif;
     font-size: 1.0625rem;
     line-height: 1.75;
   }
-  .prose-serif a {
+  .prose-reading a {
     color: var(--primary);
     text-decoration: underline;
     text-decoration-thickness: 1px;

@@ -48,7 +48,7 @@ export function FigurePlaceholder({
     >
       <div className="flex flex-col items-center gap-1.5 text-center">
         <Logo className="h-auto w-12 opacity-80" />
-        <span className="font-serif text-sm leading-tight text-[#1e3a5c]">
+        <span className="font-display text-sm leading-tight text-[#1e3a5c]">
           ASPIRE Lab IITH
         </span>
       </div>
@@ -78,7 +78,7 @@ export function PublicationEntry({
       className="entry-card scroll-mt-24 sm:grid sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-10"
     >
       <div className="min-w-0">
-        <Title className="font-serif text-xl sm:text-[1.375rem] leading-snug">
+        <Title className="font-display text-xl sm:text-[1.375rem] leading-snug">
           <Link
             href={`/publications/${pub.id}`}
             className="hover:text-primary transition-colors"
