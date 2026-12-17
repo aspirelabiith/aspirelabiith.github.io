@@ -1,0 +1,33 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font-size",
+        "value": "2rem",
+        "files": [
+          "app/page.tsx"
+        ],
+        "createdAt": "2026-12-17T23:22:18.993Z",
+        "reason": "Agent: responsive steps of the hero headline, which scales fluidly up to the documented display size"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "2.4rem",
+        "files": [
+          "app/page.tsx"
+        ],
+        "createdAt": "2026-12-17T23:22:19.025Z",
+        "reason": "Agent: responsive steps of the hero headline, which scales fluidly up to the documented display size"
+      }
+    ]
+  }
+}
