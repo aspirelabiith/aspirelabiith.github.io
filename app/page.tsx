@@ -94,7 +94,9 @@ export default function Home() {
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
-                        <h3 className="text-xl font-semibold flex-1">
+                        <h3
+                          className={`text-xl font-semibold flex-1 ${item.closed ? "line-through text-muted-foreground" : ""}`}
+                        >
                           {item.link ? (
                             <Link
                               href={item.link}

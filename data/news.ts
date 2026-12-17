@@ -2,9 +2,18 @@ import { NewsItem } from "../lib/types";
 
 const newsItems: NewsItem[] = [
   {
+    id: "2026-12-17-1",
+    title: "Project Intern (Robotics) Positions Open",
+    date: "2026-12-17",
+    description:
+      'ASPIRE Lab is hiring three Project Interns in robotics. Applications close 28 December 2026. See the <a href="/positions/Project_Intern_Advertisement_ASPIRE_Lab_IITH.pdf" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">advertisement (PDF)</a> and apply via the <a href="https://forms.gle/U72daMfGJ4RUnmVG8" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">application form</a>.',
+    link: "/positions",
+  },
+  {
     id: "2026-08-17-1",
     title: "Junior Project Assistant Position Open",
     date: "2026-08-17",
+    closed: true,
     description:
       "ASPIRE Lab is hiring a Junior Project Assistant to work on robotics research. BTech in Mechanical, Mechatronics, Robotics, Electrical, or ECE required. Applications close 31st August 2026.",
     link: "https://iith.ac.in/assets/files/careers/staff/Advertisement-for-Junior-Project-Assistant.pdf",

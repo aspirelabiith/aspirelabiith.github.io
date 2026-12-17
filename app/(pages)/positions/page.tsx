@@ -61,6 +61,18 @@ export default function PositionsPage() {
                   </>
                 )}
               </p>
+              {position.pdf && (
+                <p className="text-sm">
+                  <a
+                    href={position.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline"
+                  >
+                    View the full advertisement (PDF)
+                  </a>
+                </p>
+              )}
             </CardContent>
           </Card>
         ))}

@@ -6,6 +6,7 @@ export interface NewsItem {
   date: string;
   description: string;
   link?: string;
+  closed?: boolean;
 }
 
 export type Patent = {
@@ -46,6 +47,7 @@ export type Position = {
   description: string;
   link?: string;
   linkText?: string;
+  pdf?: string;
 };
 
 export type Project = {
