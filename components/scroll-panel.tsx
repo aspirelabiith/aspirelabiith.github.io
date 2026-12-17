@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
 
 /**
  * A scrollable region that, while more content lies below, shows a blurred
@@ -37,8 +38,11 @@ export function ScrollPanel({
       <div ref={ref} className={className}>
         {children}
       </div>
-      <button
+      <motion.button
         type="button"
+        initial={false}
+        animate={{ opacity: more ? 1 : 0, y: more ? 0 : 6 }}
+        transition={{ duration: 0.25, ease: "easeOut" }}
         tabIndex={-1}
         aria-hidden="true"
         onClick={() =>
@@ -47,15 +51,15 @@ export function ScrollPanel({
             behavior: "smooth",
           })
         }
-        className={`absolute inset-x-0 bottom-0 hidden h-16 items-end justify-center rounded-b-xl bg-linear-to-t from-background/90 to-transparent pb-2 text-xs font-medium text-muted-foreground backdrop-blur-[3px] transition-opacity duration-200 [mask-image:linear-gradient(to_top,black_55%,transparent)] lg:flex ${
-          more ? "opacity-100" : "pointer-events-none opacity-0"
+        className={`absolute inset-x-0 bottom-0 hidden h-16 items-end justify-center rounded-b-xl bg-linear-to-t from-background/90 to-transparent pb-2 text-xs font-medium text-muted-foreground backdrop-blur-[3px] [mask-image:linear-gradient(to_top,black_55%,transparent)] lg:flex ${
+          more ? "" : "pointer-events-none"
         }`}
       >
         <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background/80 px-3 py-1 shadow-sm">
           Scroll for more
           <ChevronDown className="h-3.5 w-3.5" />
         </span>
-      </button>
+      </motion.button>
     </div>
   );
 }

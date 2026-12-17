@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { RouteLine } from "@/components/route-line";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -67,14 +68,14 @@ function PathMap() {
         />
       ))}
       {/* Planned route: leaves the start, then stops dead at the wall. */}
-      <path
+      <RouteLine
         d="M 36 156 L 36 108 L 132 108 L 132 60 L 156 60"
         fill="none"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeDasharray="6 7"
-        className="stroke-primary nf-route"
+        className="stroke-primary"
       />
       {/* Start: the robot. */}
       <circle cx="36" cy="156" r="9" className="fill-primary" />

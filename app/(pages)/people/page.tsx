@@ -13,6 +13,7 @@ import {
   undergradStudents,
   alumni,
 } from "@/data/people";
+import { Disclosure } from "@/components/disclosure";
 
 export const metadata = createMetadata({
   title: "Research Team - ASPIRE Lab IIT Hyderabad",
@@ -295,36 +296,29 @@ export default function PeoplePage() {
       )}
 
       {alumni.length > 0 && (
-        <details className="group border-t border-border pt-10">
-          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 font-serif text-2xl sm:text-[1.75rem] tracking-tight [&::-webkit-details-marker]:hidden">
-            Past members
-            <span className="font-sans text-sm text-muted-foreground group-open:hidden">
-              Show {alumni.length}
-            </span>
-            <span className="font-sans text-sm text-muted-foreground hidden group-open:inline">
-              Hide
-            </span>
-          </summary>
-          <div className="pt-10">
-            <MemberGrid>
-              {alumni.map((a) => (
-                <Member
-                  key={a.name}
-                  name={a.name}
-                  image={a.image}
-                  now={a.now}
-                  links={a.links}
-                  details={[
-                    a.program ? `${a.degree}, ${a.program}` : a.degree,
-                    a.graduationYear
-                      ? `Graduated ${a.graduationYear}`
-                      : undefined,
-                  ]}
-                />
-              ))}
-            </MemberGrid>
-          </div>
-        </details>
+        <Disclosure
+          title="Past members"
+          count={alumni.length}
+          className="border-t border-border pt-10"
+        >
+          <MemberGrid>
+            {alumni.map((a) => (
+              <Member
+                key={a.name}
+                name={a.name}
+                image={a.image}
+                now={a.now}
+                links={a.links}
+                details={[
+                  a.program ? `${a.degree}, ${a.program}` : a.degree,
+                  a.graduationYear
+                    ? `Graduated ${a.graduationYear}`
+                    : undefined,
+                ]}
+              />
+            ))}
+          </MemberGrid>
+        </Disclosure>
       )}
     </div>
   );

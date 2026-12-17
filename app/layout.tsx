@@ -2,6 +2,7 @@ import { Figtree } from "next/font/google";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MotionProvider } from "@/components/motion-provider";
 import { StructuredData } from "@/components/structured-data";
 import { ROOT_METADATA } from "@/lib/metadata";
 
@@ -29,9 +30,11 @@ export default function RootLayout({
         className={`${figtree.variable} min-h-screen flex flex-col font-sans antialiased`}
       >
         <ThemeProvider>
-          <Navigation />
-          <main className="grow">{children}</main>
-          <Footer />
+          <MotionProvider>
+            <Navigation />
+            <main className="grow">{children}</main>
+            <Footer />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>
