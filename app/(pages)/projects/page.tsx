@@ -1,8 +1,7 @@
 import { createMetadata } from "@/lib/metadata";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { currentProjects, completedProjects } from "../../../data/projects";
+import { PageHeader, SectionHeading } from "@/components/page-wrapper";
+import { currentProjects, completedProjects } from "@/data/projects";
+import { Project } from "@/lib/types";
 
 export const metadata = createMetadata({
   title: "Research Projects - ASPIRE Lab IIT Hyderabad",
@@ -20,111 +19,57 @@ export const metadata = createMetadata({
   path: "/projects",
 });
 
+function ProjectEntry({ project }: { project: Project }) {
+  const rows: [string, string | undefined][] = [
+    ["Principal investigator", project.pi],
+    ["Co-PI", project.coPi],
+    ["Investigator", project.investigator],
+    ["Funding", project.agency],
+  ];
+  return (
+    <li className="entry-card space-y-1">
+      <p className="meta">{project.duration}</p>
+      <div className="min-w-0">
+        <p className="font-serif text-xl sm:text-[1.375rem] leading-snug">
+          {project.title}
+        </p>
+        <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 text-[0.9375rem]">
+          {rows
+            .filter(([, value]) => value)
+            .map(([label, value]) => (
+              <div key={label} className="contents">
+                <dt className="text-muted-foreground">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+        </dl>
+      </div>
+    </li>
+  );
+}
+
 export default function ProjectsPage() {
   return (
-    <div className="space-y-6 sm:space-y-8">
-      <div className="space-y-4 sm:space-y-6">
-        <div className="space-y-1 sm:space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-bold">Current Projects</h1>
-          <p className="text-sm sm:text-base text-muted-foreground">
-            Ongoing research and development initiatives
-          </p>
-        </div>
+    <>
+      <PageHeader title="Projects" />
 
-        <div className="grid gap-3 sm:gap-4">
-          {currentProjects.map((project, idx) => (
-            <Card key={idx}>
-              <CardHeader>
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                  <CardTitle className="text-base sm:text-lg leading-snug">
-                    {project.title}
-                  </CardTitle>
-                  <Badge variant="default" className="w-fit text-xs">
-                    Active
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-1.5 sm:space-y-2">
-                <div className="text-xs sm:text-sm space-y-1">
-                  <p className="wrap-break-word">
-                    <span className="font-medium">Principal Investigator:</span>{" "}
-                    {project.pi}
-                  </p>
-                  <p>
-                    <span className="font-medium">Duration:</span>{" "}
-                    {project.duration}
-                  </p>
-                  {project.agency && (
-                    <p className="wrap-break-word">
-                      <span className="font-medium">Agency:</span>{" "}
-                      {project.agency}
-                    </p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+      <section className="mb-20 sm:mb-24">
+        <SectionHeading>Current</SectionHeading>
+        <ol className="space-y-6">
+          {currentProjects.map((project) => (
+            <ProjectEntry key={project.title} project={project} />
           ))}
-        </div>
-      </div>
+        </ol>
+      </section>
 
-      <Separator className="my-6 sm:my-8" />
-
-      <div className="space-y-4 sm:space-y-6">
-        <div className="space-y-1 sm:space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-bold">
-            Recently Completed Projects
-          </h2>
-          <p className="text-sm sm:text-base text-muted-foreground">
-            Successfully delivered research projects
-          </p>
-        </div>
-
-        <div className="grid gap-3 sm:gap-4">
-          {completedProjects.map((project, idx) => (
-            <Card key={idx}>
-              <CardHeader>
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                  <CardTitle className="text-base sm:text-lg leading-snug">
-                    {project.title}
-                  </CardTitle>
-                  <Badge variant="secondary" className="w-fit text-xs">
-                    Completed
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-1.5 sm:space-y-2">
-                <div className="text-xs sm:text-sm space-y-1">
-                  <p className="wrap-break-word">
-                    <span className="font-medium">Principal Investigator:</span>{" "}
-                    {project.pi}
-                  </p>
-                  {project.coPi && (
-                    <p className="wrap-break-word">
-                      <span className="font-medium">Co-PI:</span> {project.coPi}
-                    </p>
-                  )}
-                  {project.investigator && (
-                    <p className="wrap-break-word">
-                      <span className="font-medium">Investigator:</span>{" "}
-                      {project.investigator}
-                    </p>
-                  )}
-                  <p>
-                    <span className="font-medium">Duration:</span>{" "}
-                    {project.duration}
-                  </p>
-                  {project.agency && (
-                    <p className="wrap-break-word">
-                      <span className="font-medium">Agency:</span>{" "}
-                      {project.agency}
-                    </p>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+      <section className="border-t border-border pt-16">
+        <SectionHeading>Completed</SectionHeading>
+        <ol className="space-y-6">
+          {completedProjects.map((project) => (
+            <ProjectEntry key={project.title} project={project} />
           ))}
-        </div>
-      </div>
-    </div>
+        </ol>
+      </section>
+    </>
   );
 }

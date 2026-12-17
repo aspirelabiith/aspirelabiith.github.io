@@ -1,31 +1,17 @@
 import { createMetadata } from "@/lib/metadata";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import {
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { Mail, Globe } from "lucide-react";
 import Image, { StaticImageData } from "next/image";
+import Link from "next/link";
+import { PageHeader, SectionHeading } from "@/components/page-wrapper";
+import { MemberLinks } from "@/lib/types";
 
 import {
   faculty,
+  postdocs,
   phdStudents,
   mastersStudents,
   undergradStudents,
   alumni,
 } from "@/data/people";
-import { Student, Alumnus } from "@/lib/types";
 
 export const metadata = createMetadata({
   title: "Research Team - ASPIRE Lab IIT Hyderabad",
@@ -44,256 +30,297 @@ export const metadata = createMetadata({
 function getInitials(name: string) {
   return name
     .split(" ")
+    .filter((n) => n.length > 1)
     .map((n) => n[0])
     .join("")
     .toUpperCase()
     .slice(0, 2);
 }
 
-interface PersonImage {
-  image?: StaticImageData;
-  name: string;
-}
-
-function PersonAvatar({ image, name }: PersonImage) {
-  if (image) {
-    return (
-      <Image
-        src={image}
-        alt={name}
-        className="w-full h-full object-cover rounded-md"
-      />
-    );
-  }
-
+function Portrait({ image, name }: { image?: StaticImageData; name: string }) {
   return (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="text-6xl sm:text-7xl font-bold text-primary-600 dark:text-primary-300">
-        {getInitials(name)}
-      </div>
+    <div className="aspect-[4/5] w-full overflow-hidden bg-muted">
+      {image ? (
+        <Image
+          src={image}
+          alt={name}
+          sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 45vw"
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <div
+          aria-hidden
+          className="flex h-full w-full items-center justify-center font-serif text-5xl text-muted-foreground/70"
+        >
+          {getInitials(name)}
+        </div>
+      )}
     </div>
   );
 }
 
-interface StudentCardProps {
-  student: Student;
-  badge: string;
-  description?: string;
+const LINK_LABELS: [keyof MemberLinks, string][] = [
+  ["web", "Website"],
+  ["scholar", "Scholar"],
+  ["github", "GitHub"],
+  ["linkedin", "LinkedIn"],
+];
+
+function LinkRow({
+  links,
+  className = "",
+}: {
+  links: [string, string | undefined][];
+  className?: string;
+}) {
+  const present = links.filter((l): l is [string, string] => Boolean(l[1]));
+  if (present.length === 0) return null;
+  return (
+    <p className={`flex flex-wrap gap-x-4 gap-y-1 ${className}`}>
+      {present.map(([label, href]) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link"
+        >
+          {label}
+        </a>
+      ))}
+    </p>
+  );
 }
 
-function StudentCard({ student, badge, description }: StudentCardProps) {
+function Member({
+  name,
+  image,
+  details,
+  topic,
+  now,
+  links,
+}: {
+  name: string;
+  image?: StaticImageData;
+  details: (string | undefined)[];
+  topic?: string;
+  now?: string;
+  links?: MemberLinks;
+}) {
   return (
-    <Card key={student.name} className="overflow-hidden">
-      {student.image ? (
-        <div className="w-full sm:w-48 md:w-56 lg:w-64 h-[70%] shrink-0 mx-auto">
-          <PersonAvatar image={student.image} name={student.name} />
+    <li className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
+      <Portrait image={image} name={name} />
+      <div className="flex flex-1 flex-col items-center px-3 pt-3.5 pb-4 text-center">
+        <p className="font-serif text-[1.0625rem] font-semibold leading-snug">
+          {name}
+        </p>
+        <div className="mt-1.5 space-y-0.5">
+          {details.filter(Boolean).map((line) => (
+            <p key={line} className="meta leading-snug">
+              {line}
+            </p>
+          ))}
         </div>
-      ) : (
-        <div className="aspect-square w-full bg-linear-to-br from-primary-100 to-primary-200 dark:from-primary-900 dark:to-primary-800 sm:w-48 md:w-56 lg:w-64 h-[70%] shrink-0 mx-auto">
-          <PersonAvatar image={student.image} name={student.name} />
-        </div>
-      )}
-
-      <CardHeader className="space-y-2 text-center">
-        <CardTitle className="text-base sm:text-lg">{student.name}</CardTitle>
-        {description ? (
-          <CardDescription className="text-xs sm:text-sm whitespace-pre-line">
-            {description}
-          </CardDescription>
-        ) : (
-          <Badge variant="secondary" className="mx-auto text-xs">
-            {badge}
-          </Badge>
+        {topic && <p className="mt-2 text-sm leading-relaxed">{topic}</p>}
+        {now && <p className="mt-2 text-sm leading-relaxed">Now {now}</p>}
+        {links && (
+          <LinkRow
+            className="mt-2 justify-center text-sm"
+            links={LINK_LABELS.map(([key, label]) => [label, links[key]])}
+          />
         )}
-      </CardHeader>
-    </Card>
+      </div>
+    </li>
+  );
+}
+
+function MemberGrid({ children }: { children: React.ReactNode }) {
+  return (
+    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+      {children}
+    </ul>
   );
 }
 
 export default function PeoplePage() {
   return (
-    <div className="space-y-6 sm:space-y-8">
-      <div className="space-y-1 sm:space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold">Group Members</h1>
-        <p className="text-sm sm:text-base text-muted-foreground">
-          Meet our research team at ASPIRE Lab
-        </p>
-      </div>
+    <>
+      <PageHeader title="People" />
 
-      <div className="space-y-4 sm:space-y-6">
-        <h2 className="text-xl sm:text-2xl font-semibold">Faculty</h2>
-        <div className="grid gap-3 sm:gap-4">
-          {faculty.map((person) => (
-            <Card key={person.name} className="overflow-hidden">
-              <div className="flex flex-col sm:flex-row">
-                <div className="w-full sm:w-48 md:w-56 lg:w-64 h-48 sm:h-auto shrink-0 mx-auto sm:mx-8">
-                  {person.image ? (
-                    <Image
-                      src={person.image}
-                      alt={person.name}
-                      className="w-full h-full object-contain rounded-md"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-primary-100 to-primary-200 dark:from-primary-900 dark:to-primary-800">
-                      <div className="text-6xl sm:text-7xl md:text-8xl font-bold text-primary-600 dark:text-primary-300">
-                        {getInitials(person.name)}
-                      </div>
-                    </div>
-                  )}
+      <section className="mb-20 sm:mb-24">
+        <SectionHeading>Faculty</SectionHeading>
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+          <div>
+            {faculty.map((person) => (
+              <div
+                key={person.name}
+                className="grid gap-8 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-12"
+              >
+                <div className="max-w-52 overflow-hidden rounded-xl">
+                  <Portrait image={person.image} name={person.name} />
                 </div>
-                <div className="flex-1 text-center sm:text-left">
-                  <CardHeader>
-                    <CardTitle className="text-lg sm:text-xl">
-                      {person.name}
-                    </CardTitle>
-                    <CardDescription className="text-sm text-muted-foreground mb-2">
-                      {person.role}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-3 sm:space-y-4">
-                    <div>
-                      {person.positions.map((position, idx) => (
-                        <p
-                          key={idx}
-                          className="text-xs sm:text-sm text-muted-foreground"
-                        >
-                          {position}
-                        </p>
-                      ))}
-                    </div>
-                    <Separator />
-                    <div className="flex flex-col gap-2 sm:gap-3">
-                      <div className="flex items-start sm:items-center gap-2 text-xs sm:text-sm flex-wrap">
-                        <Mail className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-muted-foreground shrink-0 mt-0.5 sm:mt-0" />
-                        <span className="text-muted-foreground">Email:</span>
-                        <span
-                          className="font-mono text-[10px] sm:text-xs break-all"
-                          style={{
-                            unicodeBidi: "bidi-override",
-                            direction: "rtl",
-                          }}
-                        >
-                          {person.email}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full sm:w-auto text-xs sm:text-sm"
-                          asChild
-                        >
-                          <a
-                            href={person.web}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1.5 sm:mr-2" />
-                            Visit Website
-                          </a>
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
+                <div>
+                  <p className="font-serif text-3xl tracking-tight">
+                    {person.name}
+                  </p>
+                  <p className="mt-1 text-muted-foreground">{person.role}</p>
+                  <ul className="mt-5 space-y-1">
+                    {person.positions.map((position) => (
+                      <li key={position} className="leading-relaxed">
+                        {position}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-6 text-[0.9375rem]">
+                    <span className="text-muted-foreground">Email </span>
+                    {/* Reversed in the source and flipped back by CSS, to deter scrapers. */}
+                    <span
+                      className="break-all"
+                      style={{ unicodeBidi: "bidi-override", direction: "rtl" }}
+                    >
+                      {person.email}
+                    </span>
+                  </p>
+                  <LinkRow
+                    className="mt-2 text-[0.9375rem]"
+                    links={[
+                      ["Website", person.web],
+                      ["Google Scholar", person.scholar],
+                      ["ORCID", person.orcid],
+                      ["GitHub", person.github],
+                      ["CV", person.cv],
+                    ]}
+                  />
                 </div>
               </div>
-            </Card>
-          ))}
+            ))}
+          </div>
+          <aside className="self-start max-w-2xl rounded-xl border border-border bg-card p-6">
+            <h3 className="font-serif text-xl">Prospective students</h3>
+            <p className="mt-2 leading-relaxed text-muted-foreground">
+              PhD scholars are admitted through the{" "}
+              <a
+                href="https://ai.iith.ac.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link"
+              >
+                Department of Artificial Intelligence
+              </a>{" "}
+              admission process, so please apply there rather than by email.
+              Internships and project positions are listed on our{" "}
+              <Link href="/positions" className="link">
+                positions page
+              </Link>
+              .
+            </p>
+          </aside>
         </div>
-      </div>
+      </section>
 
-      <Separator className="my-8" />
+      {postdocs.length > 0 && (
+        <section className="mb-20 sm:mb-24">
+          <SectionHeading>Postdoctoral researchers</SectionHeading>
+          <MemberGrid>
+            {postdocs.map((s) => (
+              <Member
+                key={s.name}
+                name={s.name}
+                image={s.image}
+                topic={s.topic}
+                links={s.links}
+                details={[]}
+              />
+            ))}
+          </MemberGrid>
+        </section>
+      )}
 
-      <div className="space-y-4 sm:space-y-6">
-        <h2 className="text-xl sm:text-2xl font-semibold">PhD Students</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {phdStudents.map((student) => (
-            <StudentCard
-              key={student.name}
-              student={student}
-              badge="PhD Student"
+      <section className="mb-20 sm:mb-24">
+        <SectionHeading>PhD students</SectionHeading>
+        <MemberGrid>
+          {phdStudents.map((s) => (
+            <Member
+              key={s.name}
+              name={s.name}
+              image={s.image}
+              topic={s.topic}
+              links={s.links}
+              details={[]}
             />
           ))}
-        </div>
-      </div>
+        </MemberGrid>
+      </section>
 
-      <Separator className="my-6 sm:my-8" />
-
-      <div className="space-y-4 sm:space-y-6">
-        <h2 className="text-xl sm:text-2xl font-semibold">Masters Students</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {mastersStudents.map((student) => (
-            <StudentCard
-              key={student.name}
-              student={student}
-              badge=""
-              description={[
-                `MTech (${student.program})`,
-                student.joined ? `Joined ${student.joined}` : undefined,
-              ]
-                .filter(Boolean)
-                .join("\n")}
+      <section className="mb-20 sm:mb-24">
+        <SectionHeading>Master&rsquo;s students</SectionHeading>
+        <MemberGrid>
+          {mastersStudents.map((s) => (
+            <Member
+              key={s.name}
+              name={s.name}
+              image={s.image}
+              topic={s.topic}
+              links={s.links}
+              details={[
+                `${s.mtechResearch ? "MTech Research" : "MTech"}, ${s.program}`,
+                s.joined ? `Joined ${s.joined}` : undefined,
+              ]}
             />
           ))}
-        </div>
-      </div>
+        </MemberGrid>
+      </section>
 
       {undergradStudents.length > 0 && (
-        <>
-          <Separator className="my-6 sm:my-8" />
-
-          <div className="space-y-4 sm:space-y-6">
-            <h2 className="text-xl sm:text-2xl font-semibold">
-              Undergraduate Research Students
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {undergradStudents.map((student) => (
-                <StudentCard
-                  key={student.name}
-                  student={student}
-                  badge=""
-                  description={`BTech (${student.program})`}
-                />
-              ))}
-            </div>
-          </div>
-        </>
+        <section className="mb-20 sm:mb-24">
+          <SectionHeading>Undergraduate students</SectionHeading>
+          <MemberGrid>
+            {undergradStudents.map((s) => (
+              <Member
+                key={s.name}
+                name={s.name}
+                image={s.image}
+                topic={s.topic}
+                links={s.links}
+                details={[`BTech, ${s.program}`]}
+              />
+            ))}
+          </MemberGrid>
+        </section>
       )}
 
       {alumni.length > 0 && (
-        <>
-          <Separator className="my-6 sm:my-8" />
-
-          <Accordion type="single" collapsible>
-            <AccordionItem value="past-members" className="border-b-0">
-              <AccordionTrigger className="text-xl sm:text-2xl font-semibold py-0 hover:no-underline">
-                Past Members
-              </AccordionTrigger>
-              <AccordionContent>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 pt-4 sm:pt-6">
-                  {alumni.map((alumnus: Alumnus) => (
-                    <StudentCard
-                      key={alumnus.name}
-                      student={alumnus}
-                      badge=""
-                      description={[
-                        alumnus.program
-                          ? `${alumnus.degree} (${alumnus.program})`
-                          : alumnus.degree,
-                        alumnus.graduationYear
-                          ? `Graduated ${alumnus.graduationYear}`
-                          : undefined,
-                      ]
-                        .filter(Boolean)
-                        .join("\n")}
-                    />
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
-        </>
+        <details className="group border-t border-border pt-10">
+          <summary className="flex cursor-pointer list-none items-baseline justify-between gap-4 font-serif text-2xl sm:text-[1.75rem] tracking-tight [&::-webkit-details-marker]:hidden">
+            Past members
+            <span className="font-sans text-sm text-muted-foreground group-open:hidden">
+              Show {alumni.length}
+            </span>
+            <span className="font-sans text-sm text-muted-foreground hidden group-open:inline">
+              Hide
+            </span>
+          </summary>
+          <div className="pt-10">
+            <MemberGrid>
+              {alumni.map((a) => (
+                <Member
+                  key={a.name}
+                  name={a.name}
+                  image={a.image}
+                  now={a.now}
+                  links={a.links}
+                  details={[
+                    a.program ? `${a.degree}, ${a.program}` : a.degree,
+                    a.graduationYear
+                      ? `Graduated ${a.graduationYear}`
+                      : undefined,
+                  ]}
+                />
+              ))}
+            </MemberGrid>
+          </div>
+        </details>
       )}
-    </div>
+    </>
   );
 }

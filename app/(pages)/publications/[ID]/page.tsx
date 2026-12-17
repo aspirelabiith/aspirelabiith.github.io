@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ExternalLink } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { publications } from "../../../../data/publications";
+import { publications } from "@/data/publications";
+import { figureCredit } from "@/lib/publications";
 
 export async function generateStaticParams() {
   return publications.map((pub) => ({
@@ -64,71 +56,78 @@ export default async function PublicationDetailPage({
     notFound();
   }
 
+  const abstract = publication.abstract?.replace(/^Abstract[—–-]\s*/i, "");
+
   return (
-    <div className="space-y-6">
-      <Link href="/publications">
-        <Button variant="ghost" className="gap-2">
-          <ArrowLeft className="h-4 w-4" />
-          Back to Publications
-        </Button>
+    <article>
+      <Link
+        href="/publications"
+        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+      >
+        Publications
       </Link>
 
-      <Card className="w-full">
-        <CardHeader className="text-center border-b pb-6">
-          <div className="space-y-3">
-            {publication.award && (
-              <div className="flex justify-center">
-                <Badge variant="default">{publication.award}</Badge>
-              </div>
-            )}
-            <h1 className="text-2xl sm:text-3xl font-semibold leading-snug">
-              {publication.title}
-            </h1>
-            <CardDescription className="text-base">
-              {publication.authors}
-            </CardDescription>
-            <p className="text-sm text-muted-foreground">{publication.venue}</p>
-            {publication.doi && (
-              <a
-                href={`https://doi.org/${publication.doi}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-xs font-mono text-primary/70 hover:text-primary hover:underline underline-offset-2"
-              >
-                doi:{publication.doi}
-              </a>
-            )}
-          </div>
-        </CardHeader>
-        <CardContent className="pt-6 space-y-6">
-          <div>
-            <h2 className="text-base font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+      <header className="mt-6 mb-12 max-w-4xl">
+        <h1 className="font-serif text-3xl sm:text-[2.5rem] font-normal tracking-tight leading-[1.15]">
+          {publication.title}
+        </h1>
+        <p className="mt-6 text-lg leading-relaxed">{publication.authors}</p>
+        <p className="mt-1 text-muted-foreground italic leading-relaxed">
+          {publication.venue}
+        </p>
+        {publication.award && (
+          <p className="mt-4 text-primary font-medium">{publication.award}</p>
+        )}
+      </header>
+
+      <div
+        className={
+          publication.figure
+            ? "grid gap-12 lg:grid-cols-[minmax(0,38rem)_minmax(0,1fr)] lg:gap-16"
+            : undefined
+        }
+      >
+        <div className="max-w-[38rem]">
+          <section aria-labelledby="abstract">
+            <h2 id="abstract" className="font-serif text-xl italic mb-3">
               Abstract
             </h2>
-            <p className="text-foreground/80 leading-relaxed text-sm">
-              {(publication.abstract || "Abstract not available.").replace(
-                /^Abstract[—–-]\s*/i,
-                "",
-              )}
+            <p className="prose-serif">
+              {abstract || "The abstract for this paper is not available yet."}
             </p>
-          </div>
+          </section>
 
           {publication.doi && (
-            <div className="pt-2 border-t">
+            <p className="mt-12">
               <a
                 href={`https://doi.org/${publication.doi}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
               >
-                <Button className="gap-2">
-                  <ExternalLink className="h-4 w-4" />
-                  View Full Article
-                </Button>
+                Read the paper
               </a>
-            </div>
+              <span className="ml-4 text-sm text-muted-foreground">
+                doi:{publication.doi}
+              </span>
+            </p>
           )}
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+
+        {publication.figure && (
+          <figure className="self-start lg:pt-10">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is */}
+            <img
+              src={publication.figure}
+              alt={`Figure from “${publication.title}”`}
+              className="h-auto w-full rounded-lg border border-border bg-white"
+            />
+            <figcaption className="mt-2 text-sm text-muted-foreground">
+              Figure from the paper. {figureCredit(publication.doi)}.
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </article>
   );
 }

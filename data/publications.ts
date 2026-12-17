@@ -3,6 +3,8 @@ import { Publication } from "../lib/types";
 const publications: Array<Publication> = [
   {
     id: "vision-language-aerial-manipulation-uav-grasping-2026",
+    figure:
+      "/publications/vision-language-aerial-manipulation-uav-grasping-2026.webp",
     authors:
       "VVS Viswa Kiran, Aashish Sahu, Siddanth Bhogoju, and R. Prasanth Kumar",
     title:
@@ -16,6 +18,8 @@ const publications: Array<Publication> = [
   },
   {
     id: "dual-controller-auxiliary-thruster-multirotor-2026",
+    figure:
+      "/publications/dual-controller-auxiliary-thruster-multirotor-2026.webp",
     authors: "Aashish Sahu and R. Prasanth Kumar",
     title:
       "A Dual-Controller Auxiliary-Thruster Architecture for Wind-Resilient Multirotor Position Stabilization",
@@ -28,6 +32,8 @@ const publications: Array<Publication> = [
   },
   {
     id: "risk-aware-cooperative-aerial-ground-system-2026",
+    figure:
+      "/publications/risk-aware-cooperative-aerial-ground-system-2026.webp",
     authors: "Shriram Hari, Aashish Sahu, and R. Prasanth Kumar",
     title:
       "Risk-Aware Cooperative Aerial-Ground System for Adaptive Autonomous Navigation and Transport",
@@ -40,6 +46,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "go-pcm-thermal-management-bldc-2026",
+    figure: "/publications/go-pcm-thermal-management-bldc-2026.webp",
     authors: "Aashish Sahu, R. Prasanth Kumar, and Lalhmingsanga Hauchhum",
     title:
       "Experimental validation of GO-PCM thermal management for inner-rotor BLDC motors",
@@ -52,6 +59,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "hybrid-drone-quadruped-deployment-2026",
+    figure: "/publications/hybrid-drone-quadruped-deployment-2026.webp",
     authors: "Aashish Sahu, B. V. Harshavardhan, and R. Prasanth Kumar",
     title:
       "Autonomous aerial deployment of a hybrid drone-quadruped system for environmental tasks",
@@ -64,6 +72,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "multi-sensor-fusion-uav-gps-denied-2026",
+    figure: "/publications/multi-sensor-fusion-uav-gps-denied-2026.webp",
     authors:
       "VVS Viswa Kiran, Akkala Sainath Reddy, H. Vishal Sri Sai, Himabindu Allaka, and R. Prasanth Kumar",
     title:
@@ -77,6 +86,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "two-agent-aerial-throw-catch-2026",
+    figure: "/publications/two-agent-aerial-throw-catch-2026.webp",
     authors: "Aashish Sahu and R. Prasanth Kumar",
     title:
       "Modeling and Control of a Two-Agent Aerial System for Dynamic Throw-and-Catch Maneuvers",
@@ -89,6 +99,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "semantic-mapping-lidar-rgb-2026",
+    figure: "/publications/semantic-mapping-lidar-rgb-2026.webp",
     authors:
       "Sarimella Rami Reddy, VVS Viswa Kiran, Siddapu Chinnikrishna Yadav, and R Prasanth Kumar",
     title:
@@ -101,6 +112,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "obstacle-crossing-underactuated-biped-2026",
+    figure: "/publications/obstacle-crossing-underactuated-biped-2026.webp",
     authors: "Krishnendu Roy and R Prasanth Kumar",
     title:
       "Obstacle crossing in revolute and prismatic knee underactuated biped robots",
@@ -112,6 +124,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "collaborative-payload-transport-2025",
+    figure: "/publications/collaborative-payload-transport-2025.webp",
     authors:
       "N Shyam Sridhar, Aashish Sahu, S Rami Reddy, and R Prasanth Kumar",
     title:
@@ -125,6 +138,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "hybrid-biped-rl-2025",
+    figure: "/publications/hybrid-biped-rl-2025.webp",
     authors: "Krishnendu Roy and R. Prasanth Kumar",
     title:
       "Prismatic-Revolute Hybrid Biped Robot Walking in Unstructured Terrain Using Reinforcement Learning",
@@ -137,6 +151,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "dynamic-standing-stability-2025",
+    figure: "/publications/dynamic-standing-stability-2025.webp",
     authors: "Krishnendu Roy and R Prasanth Kumar",
     title:
       "Dynamic standing stability comparison of revolute-knee and prismatic-knee underactuated biped robots",
@@ -161,6 +176,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "arm-leg-hybrid-drone-2024",
+    figure: "/publications/arm-leg-hybrid-drone-2024.webp",
     authors: "Aashish Sahu and R Prasanth Kumar",
     title:
       "Design and Development of an Arm-Leg Hybrid Drone for Enhanced Aerial Manipulation and Mobility",
@@ -173,6 +189,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "hexacopter-suction-2024",
+    figure: "/publications/hexacopter-suction-2024.webp",
     authors: "Aashish Sahu and R Prasanth Kumar",
     title:
       "Design and Implementation of Hexacopter Drone with Integrated Suction and Lift Mechanism with Real-Time Depth Sensing for Precision Object Handling",
@@ -185,6 +202,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "prismatic-knee-rl-2023",
+    figure: "/publications/prismatic-knee-rl-2023.webp",
     authors: "Krishnendu Roy, R Prasanth Kumar, and P Murali Krishna",
     title: "Walking of Prismatic Knee Biped Robot Using Reinforcement Learning",
     venue:
@@ -196,6 +214,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "ga-trajectory-optimization-2023",
+    figure: "/publications/ga-trajectory-optimization-2023.webp",
     authors: "Krishna Prakash Yadav and R Prasanth Kumar",
     title:
       "Genetic Algorithm-Based Trajectory Optimization for a Three-Link Biped Robot",
@@ -208,6 +227,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "biped-underactuated-gait-2022",
+    figure: "/publications/biped-underactuated-gait-2022.webp",
     authors: "Krishna Prakash Yadav and R. Prasanth Kumar",
     title:
       "Biped dynamic walker modeling and control for underactuated gait cycle",
@@ -220,6 +240,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "5r-quadruped-design-2021",
+    figure: "/publications/5r-quadruped-design-2021.webp",
     authors: "Mangesh D. Ratolikar and R. Prasanth Kumar",
     title:
       "Optimized design of 5R planar parallel mechanism aimed at gait-cycle of quadruped robots",
@@ -231,6 +252,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "discrete-feedback-control-2021",
+    figure: "/publications/discrete-feedback-control-2021.webp",
     authors: "Krishna Prakash Yadav and R. Prasanth Kumar",
     title:
       "Discrete Feedback Control for Robust Walking of Biped Dynamic Walker",
@@ -243,6 +265,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "pendulum-cart-rl-2021",
+    figure: "/publications/pendulum-cart-rl-2021.webp",
     authors: "A. P. Hima Vamsi, Mangesh D. Ratolikar, and R. Prasanth Kumar",
     title:
       "Swinging Up and Balancing a Pendulum on a Vertically Moving Cart Using Reinforcement Learning",
@@ -255,6 +278,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "nn-inverted-pendulum-2021",
+    figure: "/publications/nn-inverted-pendulum-2021.webp",
     authors: "Mangesh D. Ratolikar and R. Prasanth Kumar",
     title:
       "Neural network control of an inverted pendulum on a two DoF cart moving in the vertical plane",
@@ -267,6 +291,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "5r-parallel-leg-2020",
+    figure: "/publications/5r-parallel-leg-2020.webp",
     authors: "Mangesh D. Ratolikar and R. Prasanth Kumar",
     title: "Optimal 5R parallel leg design for quadruped robot gait cycle",
     venue: "Vibroengineering PROCEDIA, Vol. 35, pp. 94-98, November 2020",
@@ -277,6 +302,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "biped-alternate-powered-2020",
+    figure: "/publications/biped-alternate-powered-2020.webp",
     authors: "Krishna Prakash Yadav and R. Prasanth Kumar",
     title:
       "Biped dynamic walker with alternate unpowered and partially powered steps in a gait cycle",
@@ -288,6 +314,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "realtime-trajectory-ditch-2019",
+    figure: "/publications/realtime-trajectory-ditch-2019.webp",
     authors: "V. Janardhan and R. Prasanth Kumar",
     title:
       "Generating real-time trajectories for a planar biped robot crossing a wide ditch with landing uncertainties",
@@ -299,6 +326,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "biped-vertical-jumping-2018",
+    figure: "/publications/biped-vertical-jumping-2018.webp",
     authors: "A. Sripada, V. Janardhan, and R. Prasanth Kumar",
     title: "Biped Robot Vertical Jumping with Control Constraints",
     venue:
@@ -310,6 +338,7 @@ const publications: Array<Publication> = [
   },
   {
     id: "online-trajectory-ditch-2017",
+    figure: "/publications/online-trajectory-ditch-2017.webp",
     authors: "V. Janardhan and R. Prasanth Kumar",
     title:
       "Online trajectory generation for wide ditch crossing of biped robots using control constraints",

@@ -26,26 +26,28 @@ const faculty: Faculty[] = [
   },
 ];
 
-const phdStudents: Student[] = [
-  { name: "Aashish Sahu", image: AshishSahuImage },
-  { name: "B V Shiva Reddy", image: undefined },
-];
+const postdocs: Student[] = [{ name: "Aashish Sahu", image: AshishSahuImage }];
+
+const phdStudents: Student[] = [{ name: "B V Shiva Reddy", image: undefined }];
 
 const mastersStudents: Student[] = [
   {
     name: "S Rami Reddy",
+    mtechResearch: true,
     program: "Mechanics and Design",
     image: RamiReddyImage,
     joined: "Jul 2024",
   },
   {
     name: "Arkaprabha Sinha Roy",
+    mtechResearch: true,
     program: "Artificial Intelligence",
     image: ArkaImage,
     joined: "Jul 2025",
   },
   {
     name: "S Chinnikrishna Yadav",
+    mtechResearch: true,
     program: "Robotics",
     image: ChinniImage,
     joined: "Jul 2025",
@@ -88,18 +90,21 @@ const mastersStudents: Student[] = [
   },
   {
     name: "Krinsh Dhedhi",
+    mtechResearch: true,
     program: "Artificial Intelligence",
     image: undefined,
     joined: "Jul 2026",
   },
   {
     name: "Rayadu Vijay Setti",
+    mtechResearch: true,
     program: "Robotics",
     image: undefined,
     joined: "Jul 2026",
   },
   {
     name: "Sidharth D",
+    mtechResearch: true,
     program: "Artificial Intelligence",
     image: undefined,
     joined: "Jul 2026",
@@ -145,4 +150,11 @@ const alumni: Alumnus[] = [
   },
 ];
 
-export { faculty, phdStudents, mastersStudents, undergradStudents, alumni };
+export {
+  faculty,
+  postdocs,
+  phdStudents,
+  mastersStudents,
+  undergradStudents,
+  alumni,
+};

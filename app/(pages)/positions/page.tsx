@@ -1,7 +1,6 @@
 import { createMetadata } from "@/lib/metadata";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { positions } from "../../../data/positions";
+import { PageHeader } from "@/components/page-wrapper";
+import { positions } from "@/data/positions";
 
 export const metadata = createMetadata({
   title: "Open Positions - ASPIRE Lab IIT Hyderabad",
@@ -21,62 +20,82 @@ export const metadata = createMetadata({
 });
 
 export default function PositionsPage() {
-  return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold">Positions Available</h1>
-        <p className="text-muted-foreground">
-          Join our team and contribute to cutting-edge robotics research
-        </p>
-      </div>
+  const sorted = [...positions].sort(
+    (a, b) => Number(a.status === "closed") - Number(b.status === "closed"),
+  );
 
-      <div className="grid gap-4">
-        {positions.map((position, idx) => (
-          <Card key={idx}>
-            <CardHeader>
-              <div className="flex items-start justify-between gap-2">
-                <CardTitle>{position.title}</CardTitle>
-                <Badge
-                  variant={position.status === "open" ? "default" : "secondary"}
+  return (
+    <>
+      <PageHeader title="Positions" />
+
+      <ol className="space-y-6">
+        {sorted.map((position) => {
+          const closed = position.status === "closed";
+          return (
+            <li key={position.title} className="entry-card space-y-1">
+              <p
+                className={`meta inline-flex items-center gap-1.5 ${
+                  closed ? "" : "!text-primary"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    closed ? "bg-muted-foreground/50" : "bg-primary"
+                  }`}
+                />
+                {closed ? "Closed" : "Open"}
+              </p>
+              <div className="min-w-0">
+                <h2
+                  className={`font-serif text-2xl sm:text-[1.75rem] tracking-tight leading-snug ${
+                    closed ? "text-muted-foreground" : ""
+                  }`}
                 >
-                  {position.status === "open" ? "Open" : "Closed"}
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-sm">
-                {position.description}
-                {position.link && (
-                  <>
-                    {" "}
+                  {position.title}
+                </h2>
+                <p
+                  className={`mt-3 leading-relaxed ${
+                    closed ? "text-muted-foreground" : "text-foreground/80"
+                  }`}
+                >
+                  {position.description}
+                  {position.link && (
+                    <>
+                      {" "}
+                      <a
+                        href={position.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={
+                          closed
+                            ? "underline underline-offset-2 decoration-border hover:text-foreground"
+                            : "link"
+                        }
+                      >
+                        {position.linkText}
+                      </a>
+                      .
+                    </>
+                  )}
+                </p>
+                {position.pdf && (
+                  <p className="mt-4">
                     <a
-                      href={position.link}
+                      href={position.pdf}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-primary hover:underline"
+                      className="link"
                     >
-                      {position.linkText}
+                      Full advertisement (PDF)
                     </a>
-                    .
-                  </>
+                  </p>
                 )}
-              </p>
-              {position.pdf && (
-                <p className="text-sm">
-                  <a
-                    href={position.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline"
-                  >
-                    View the full advertisement (PDF)
-                  </a>
-                </p>
-              )}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-    </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </>
   );
 }

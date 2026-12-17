@@ -24,6 +24,19 @@ export type Faculty = {
   email: string;
   web: string;
   image: StaticImageData;
+  /** Optional profile links, shown in the faculty link row when set. */
+  scholar?: string;
+  orcid?: string;
+  github?: string;
+  cv?: string;
+};
+
+/** Optional personal links for a lab member. */
+export type MemberLinks = {
+  web?: string;
+  scholar?: string;
+  github?: string;
+  linkedin?: string;
 };
 
 export type Student = {
@@ -31,6 +44,11 @@ export type Student = {
   program?: string;
   image?: StaticImageData;
   joined?: string;
+  /** One-line research topic. */
+  topic?: string;
+  links?: MemberLinks;
+  /** An MTech student on the research track, listed with the other MTech students. */
+  mtechResearch?: boolean;
 };
 
 export type Alumnus = {
@@ -39,6 +57,9 @@ export type Alumnus = {
   program?: string;
   graduationYear?: number;
   image?: StaticImageData;
+  /** Where the alumnus is now, e.g. "PhD student, ETH Zurich". */
+  now?: string;
+  links?: MemberLinks;
 };
 
 export type Position = {
@@ -67,4 +88,11 @@ export type Publication = {
   abstract: string;
   doi: string;
   award?: string;
+  /** Optional links, shown in the publication's link row when set. */
+  pdf?: string;
+  project?: string;
+  code?: string;
+  video?: string;
+  /** Path under public/ of a representative figure from the paper. */
+  figure?: string;
 };

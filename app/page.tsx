@@ -1,10 +1,14 @@
 import { createMetadata } from "@/lib/metadata";
 import Image from "next/image";
+import Link from "next/link";
 import UAVImage from "@/public/uav.jpg";
 import HumanoidImage from "@/public/humanoid.png";
-import { Logo } from "@/components/logo";
 import { newsItems } from "@/data/news";
-import Link from "next/link";
+import { publications } from "@/data/publications";
+import { SectionHeading } from "@/components/page-wrapper";
+import { NewsList } from "@/components/news-list";
+import { ScrollPanel } from "@/components/scroll-panel";
+import { Authors, FigurePlaceholder } from "@/components/publication-entry";
 import { Users, BookOpen, Briefcase } from "lucide-react";
 
 export const metadata = createMetadata({
@@ -33,245 +37,254 @@ export const metadata = createMetadata({
   path: "/",
 });
 
-export default function Home() {
+/* The lab's name, spelled out; the first letter of each word forms ASPIRE. */
+const ACRONYM = [
+  "Autonomous Systems,",
+  "Perception,",
+  "Intelligence,",
+  "Robotics, and",
+  "Exploration",
+];
+
+function AcronymWord({ word }: { word: string }) {
   return (
     <>
-      {/* Split Hero - Image Left, Text Right */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-screen gap-8 lg:gap-16 px-8 lg:px-16">
-        <div className="flex items-center justify-center px-8 md:px-16">
-          <div className="space-y-12 max-w-xl text-center">
-            <Logo className="h-auto w-75 mx-auto" eager />
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-              ASPIRE Lab
+      <span className="text-primary">{word[0]}</span>
+      {word.slice(1)}
+    </>
+  );
+}
+
+function AcronymLine({ text }: { text: string }) {
+  // "Autonomous Systems," and "Robotics, and" hold two words; only words
+  // that contribute a letter to ASPIRE are marked.
+  const parts = text.split(" ");
+  return (
+    <span className="block">
+      {parts.map((part, i) => (
+        <span key={i}>
+          {i > 0 && " "}
+          {part === "and" ? part : <AcronymWord word={part} />}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/* Two lab robots in one square panel, split on a diagonal. */
+function SplitPanel({ className = "" }: { className?: string }) {
+  return (
+    <figure
+      className={`relative aspect-square w-full overflow-hidden rounded-2xl border border-border lg:aspect-auto bg-background ${className}`}
+    >
+      {/* Each robot gets its own frame on its side of the diagonal, so the
+          crop centres on that robot. The diagonal runs from 64% at the top
+          to 36% at the bottom, with a thin gap. */}
+      <div className="absolute inset-y-0 left-0 w-[64%] [clip-path:polygon(0_0,100%_0,56.25%_100%,0_100%)]">
+        <Image
+          src={UAVImage}
+          alt="A quadrotor drone with red and blue 3D-printed legs and a geared gripper, standing on a paved path on the IIT Hyderabad campus"
+          fill
+          sizes="(min-width: 1024px) 280px, 64vw"
+          className="object-cover object-[40%_50%]"
+        />
+      </div>
+      <div className="absolute inset-y-0 right-0 w-[63%] [clip-path:polygon(46%_0,100%_0,100%_100%,1.6%_100%)]">
+        <Image
+          src={HumanoidImage}
+          alt="A biped humanoid robot with an IIT H nameplate, standing in the lab"
+          fill
+          sizes="(min-width: 1024px) 280px, 64vw"
+          className="object-cover object-[50%_40%]"
+        />
+      </div>
+    </figure>
+  );
+}
+
+const QUICK_LINKS = [
+  {
+    href: "/people",
+    title: "Team",
+    Icon: Users,
+  },
+  {
+    href: "/publications",
+    title: "Publications",
+    Icon: BookOpen,
+  },
+  {
+    href: "/positions",
+    title: "Openings",
+    Icon: Briefcase,
+  },
+];
+
+export default function Home() {
+  const latestNews = [...newsItems]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 4);
+  const recentPublications = publications.slice(0, 4);
+
+  return (
+    <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-10">
+      {/* Hero: the lab's name, centred in the first screen, beside the latest news */}
+      <section className="grid gap-14 pt-12 sm:pt-16 lg:pt-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20 xl:gap-24 pb-16 sm:pb-20 lg:pb-12">
+        {/* 4.5rem is the sticky header's height. */}
+        <div className="lg:flex lg:h-[calc(100svh-4.5rem)] lg:flex-col lg:self-start">
+          {/* Equal flexible space above the main block and around the links
+              keeps the block centred and the links mid-way below it. */}
+          <div aria-hidden="true" className="hidden lg:block lg:flex-1" />
+          <div>
+            <h1 className="font-serif font-light tracking-[-0.02em] leading-[1.04] text-[2.4rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] whitespace-nowrap">
+              <span className="sr-only">ASPIRE Lab: </span>
+              {ACRONYM.map((line) => (
+                <AcronymLine key={line} text={line} />
+              ))}
             </h1>
-            <p className="text-xl md:text-2xl font-light leading-relaxed bg-background">
-              Advancing Autonomous Robotic Systems with Perception, Learning,
-              and Intelligent Decision-Making
-            </p>
-            <p className="text-sm md:text-base font-medium text-muted-foreground leading-relaxed">
+            <p className="mt-8 max-w-2xl text-lg xl:text-xl leading-relaxed text-muted-foreground">
+              A research lab in the{" "}
               <a
                 href="https://ai.iith.ac.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
+                className="link"
               >
                 Department of Artificial Intelligence
-              </a>
-              <br />
+              </a>{" "}
+              at{" "}
               <a
                 href="https://www.iith.ac.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary transition-colors font-semibold"
+                className="link"
               >
-                Indian Institute of Technology Hyderabad
+                IIT Hyderabad
               </a>
+              .
             </p>
           </div>
+          <div className="mt-10 lg:mt-0 lg:flex lg:flex-1 lg:items-center lg:justify-center">
+            <nav
+              aria-label="Explore the lab"
+              className="flex flex-wrap justify-center gap-x-8 gap-y-3"
+            >
+              {QUICK_LINKS.map(({ href, title, Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group inline-flex items-center gap-2 font-medium hover:text-primary transition-colors"
+                >
+                  <Icon aria-hidden="true" className="h-4 w-4 text-primary" />
+                  {title}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
-        <div className="relative min-h-150 lg:min-h-screen overflow-hidden bg-background rounded-3xl p-8 md:p-12">
-          <div className="h-full flex flex-col">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl md:text-4xl font-bold">Latest News</h2>
-              <Link
-                href="/news"
-                className="text-sm font-semibold text-primary hover:underline"
-              >
-                View all →
+
+        {/* On large screens the news column fills the first screen and
+            scrolls within itself. */}
+        <div className="lg:flex lg:h-[calc(100svh-4.5rem)] lg:flex-col lg:py-10">
+          <div className="flex min-h-0 flex-1 flex-col rounded-2xl border border-border bg-primary/[0.04] p-5 sm:p-6 dark:bg-primary/[0.06]">
+            <div className="flex items-baseline justify-between gap-4">
+              <SectionHeading>News</SectionHeading>
+              <Link href="/news" className="link text-sm">
+                All news
               </Link>
             </div>
-            <div className="overflow-y-auto space-y-6 pr-4 max-h-[75vh]">
-              {[...newsItems]
-                .sort(
-                  (a, b) =>
-                    new Date(b.date).getTime() - new Date(a.date).getTime(),
-                )
-                .slice(0, 5)
-                .map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-background/80 backdrop-blur-sm rounded-xl p-6 border border-border/50 hover:border-border transition-all hover:shadow-lg"
-                  >
-                    <div className="flex flex-col gap-2">
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
-                        <h3
-                          className={`text-xl font-semibold flex-1 ${item.closed ? "line-through text-muted-foreground" : ""}`}
-                        >
-                          {item.link ? (
-                            <Link
-                              href={item.link}
-                              className="hover:text-primary transition-colors"
-                            >
-                              {item.title}
-                            </Link>
-                          ) : (
-                            item.title
-                          )}
-                        </h3>
-                        <time className="text-sm text-muted-foreground whitespace-nowrap">
-                          {new Date(item.date).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
-                        </time>
-                      </div>
-                      <p
-                        className="text-muted-foreground leading-relaxed"
-                        dangerouslySetInnerHTML={{ __html: item.description }}
-                      />
-                      {item.link && (
-                        <Link
-                          href={item.link}
-                          className="text-sm text-primary font-semibold"
-                        >
-                          Learn more
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              <div className="text-center pt-2">
-                <Link
-                  href="/news"
-                  className="text-sm font-semibold text-primary hover:underline"
-                >
-                  View all →
+            <ScrollPanel className="thin-scroll lg:-mr-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-3 lg:pb-1">
+              <NewsList items={latestNews} compact />
+              <p className="mt-6 text-center">
+                <Link href="/news" className="link text-sm">
+                  All news
                 </Link>
-              </div>
-            </div>
+              </p>
+            </ScrollPanel>
           </div>
         </div>
       </section>
 
-      {/* CTA Sections */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-8 p-8 lg:p-16">
-        {/* People CTA */}
-        <Link
-          href="/people"
-          className="group relative overflow-hidden rounded-3xl bg-primary/5 p-8 hover:bg-primary/10 transition-all duration-300 hover:shadow-xl border border-border hover:border-primary/50"
-        >
-          <div className="space-y-4">
-            <div className="flex space-x-4 items-center">
-              <Users className="w-12 h-12 text-primary" />
-              <h3 className="text-2xl font-bold">Meet Our Team</h3>
-            </div>
-            <p className="text-muted-foreground leading-relaxed">
-              Discover the talented researchers and students driving innovation
-              at ASPIRE Lab.
-            </p>
-            <div className="flex items-center text-primary font-semibold group-hover:translate-x-2 transition-transform">
-              View Team <span className="ml-2">→</span>
-            </div>
-          </div>
-        </Link>
-
-        {/* Publications CTA */}
-        <Link
-          href="/publications"
-          className="group relative overflow-hidden rounded-3xl bg-primary/5 p-8 hover:bg-primary/10 transition-all duration-300 hover:shadow-xl border border-border hover:border-primary/50"
-        >
-          <div className="space-y-4">
-            <div className="flex space-x-4 items-center">
-              <BookOpen className="w-12 h-12 text-primary" />
-              <h3 className="text-2xl font-bold">Our Research</h3>
-            </div>
-            <p className="text-muted-foreground leading-relaxed">
-              Explore our latest publications and contributions to robotics and
-              autonomous systems.
-            </p>
-            <div className="flex items-center text-primary font-semibold group-hover:translate-x-2 transition-transform">
-              View Publications <span className="ml-2">→</span>
+      {/* Research */}
+      {/* On large screens the split photo panel is the section's right-hand
+          backdrop, spanning its full height. */}
+      <section className="relative border-t border-border pt-16 pb-20 sm:pt-20 sm:pb-28 lg:min-h-[30rem]">
+        <div className="grid gap-12 lg:block">
+          <div className="max-w-[38rem] lg:max-w-[50%]">
+            <SectionHeading>Research</SectionHeading>
+            <div className="prose-serif space-y-6">
+              <p>
+                We work on autonomous robotic systems that act with perception,
+                learning and intelligent decision-making in complex
+                environments. Our platforms include swarms of aerial drones,
+                quadruped robots, biped and humanoid robots, wheeled mobile
+                robots and underwater vehicles, along with human-robot
+                interaction.
+              </p>
+              <p>
+                Our methods combine conventional control theory with
+                learning-based approaches such as deep reinforcement learning
+                and robot vision. The aim is to join model-based understanding
+                with data-driven intelligence, to build autonomous systems that
+                are reliable and efficient in exploration, interaction and
+                real-world operation.
+              </p>
             </div>
           </div>
-        </Link>
-
-        {/* Positions CTA */}
-        <Link
-          href="/positions"
-          className="group relative overflow-hidden rounded-3xl bg-primary/5 p-8 hover:bg-primary/10 transition-all duration-300 hover:shadow-xl border border-border hover:border-primary/50"
-        >
-          <div className="space-y-4">
-            <div className="flex space-x-4 items-center">
-              <Briefcase className="w-12 h-12 text-primary" />
-              <h3 className="text-2xl font-bold">Join Our Lab</h3>
-            </div>
-            <p className="text-muted-foreground leading-relaxed">
-              Looking for PhD, postdoc, or research positions? Check out
-              available opportunities.
-            </p>
-            <div className="flex items-center text-primary font-semibold group-hover:translate-x-2 transition-transform">
-              View Positions <span className="ml-2">→</span>
-            </div>
-          </div>
-        </Link>
+          <SplitPanel className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[44%] lg:rounded-none lg:border-0" />
+        </div>
       </section>
 
-      <h2 className="text-4xl font-bold text-center mt-8 mb-4 md:mt-16 md:mb-8">
-        About ASPIRE
-      </h2>
-
-      {/* Split Section - First para left, UAV Right */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-screen gap-8 lg:gap-16 p-8 lg:p-16">
-        <div className="relative min-h-150 lg:min-h-screen rounded-3xl bg-muted/20 p-4 md:p-8">
-          <Image
-            src={HumanoidImage}
-            alt="Humanoid Robot Research"
-            fill
-            className="object-contain rounded-2xl"
-            priority
-          />
+      {/* Recent publications */}
+      <section className="border-t border-border py-20 sm:py-28">
+        <div className="flex items-baseline justify-between gap-4">
+          <SectionHeading>Recent publications</SectionHeading>
+          <Link href="/publications" className="link text-sm">
+            All publications
+          </Link>
         </div>
-        <div className="flex items-center justify-center bg-background my-auto px-8 md:px-16 py-8 lg:py-16">
-          <div className="space-y-6 max-w-xl text-lg md:text-xl leading-relaxed">
-            <p>
-              <strong>ASPIRE Lab</strong> at{" "}
-              <a
-                href="https://www.iith.ac.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold hover:text-primary transition-colors underline decoration-dotted"
+        <ul className="grid gap-6 md:grid-cols-2">
+          {recentPublications.map((pub) => (
+            <li key={pub.id} className="entry-card">
+              <Link
+                href={`/publications/${pub.id}`}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="mb-5 block"
               >
-                Indian Institute of Technology Hyderabad (IIT Hyderabad)
-              </a>{" "}
-              focuses on advancing <strong>autonomous robotic systems</strong>{" "}
-              endowed with perception, learning, and intelligent decision-making
-              in complex environments. Our research covers a broad spectrum of
-              robotic platforms, including but not limited to, swarms of aerial
-              drones, quadruped robots, biped / humanoid robots, human-robot
-              interaction, wheeled mobile robots, and AUVs / underwater robots.
-            </p>
-          </div>
-        </div>
+                {pub.figure ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is
+                  <img
+                    src={pub.figure}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-[16/9] w-full rounded-lg border border-border bg-white object-cover"
+                  />
+                ) : (
+                  <FigurePlaceholder className="aspect-[16/9]" />
+                )}
+              </Link>
+              <Link
+                href={`/publications/${pub.id}`}
+                className="font-serif text-xl leading-snug hover:text-primary transition-colors"
+              >
+                {pub.title}
+              </Link>
+              <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                <Authors authors={pub.authors} />
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground leading-relaxed italic">
+                {pub.venue}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-8 text-center">
+          <Link href="/publications" className="link text-sm">
+            All publications
+          </Link>
+        </p>
       </section>
-
-      {/* Split Section - Humanoid Left, Second para right */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-screen gap-8 lg:gap-16 p-8 lg:p-16">
-        <div className="relative min-h-150 lg:min-h-screen rounded-3xl bg-muted/20 p-4 md:p-8 order-1 md:order-2">
-          <Image
-            src={UAVImage}
-            alt="Aerial Drones and UAV Research"
-            fill
-            className="object-contain rounded-2xl"
-            priority
-          />
-        </div>
-        <div className="flex items-center justify-center bg-background my-auto px-8 md:px-16 py-8 lg:py-16 order-2 md:order-1">
-          <div className="space-y-6 max-w-xl text-lg md:text-xl leading-relaxed">
-            <p>
-              Our work combines principles of conventional{" "}
-              <strong>control</strong> theory with learning-based approaches
-              such as <strong>deep reinforcement learning</strong> and{" "}
-              <strong>robot vision</strong> to develop systems capable of
-              adaptive, data-driven behavior. Through these efforts,{" "}
-              <strong>ASPIRE</strong> aims to integrate model-based
-              understanding with data-driven intelligence to develop reliable
-              and efficient autonomous systems for <strong>exploration</strong>,
-              interaction, and real-world operation.
-            </p>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
