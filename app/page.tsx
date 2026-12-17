@@ -40,7 +40,7 @@ export default function Home() {
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-screen gap-8 lg:gap-16 px-8 lg:px-16">
         <div className="flex items-center justify-center px-8 md:px-16">
           <div className="space-y-12 max-w-xl text-center">
-            <Logo className="h-auto w-75 mx-auto" />
+            <Logo className="h-auto w-75 mx-auto" eager />
             <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
               ASPIRE Lab
             </h1>
