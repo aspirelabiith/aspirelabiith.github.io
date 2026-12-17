@@ -129,14 +129,14 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-10">
       {/* Hero: the lab's name, centred in the first screen, beside the latest news */}
-      <section className="grid gap-14 pt-12 sm:pt-16 lg:pt-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20 xl:gap-24 pb-16 sm:pb-20 lg:pb-12">
+      <section className="grid lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20 xl:gap-24 pb-16 sm:pb-20 lg:pb-12">
         {/* 4.5rem is the sticky header's height. */}
-        <div className="lg:flex lg:h-[calc(100svh-4.5rem)] lg:flex-col lg:self-start">
+        <div className="flex min-h-[calc(100svh-61px)] flex-col sm:min-h-[calc(100svh-73px)] lg:h-[calc(100svh-73px)] lg:self-start">
           {/* Equal flexible space above the main block and around the links
               keeps the block centred and the links mid-way below it. */}
-          <div aria-hidden="true" className="hidden lg:block lg:flex-1" />
+          <div aria-hidden="true" className="flex-1" />
           <div>
-            <h1 className="font-serif font-light tracking-[-0.02em] leading-[1.04] text-[2.4rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] whitespace-nowrap">
+            <h1 className="font-serif font-light tracking-[-0.02em] leading-[1.04] text-[2rem] min-[400px]:text-[2.4rem] sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] sm:whitespace-nowrap">
               <span className="sr-only">ASPIRE Lab: </span>
               {ACRONYM.map((line) => (
                 <AcronymLine key={line} text={line} />
@@ -164,7 +164,7 @@ export default function Home() {
               .
             </p>
           </div>
-          <div className="mt-10 lg:mt-0 lg:flex lg:flex-1 lg:items-center lg:justify-center">
+          <div className="flex flex-1 items-center justify-center py-8 lg:py-0">
             <nav
               aria-label="Explore the lab"
               className="flex flex-wrap justify-center gap-x-8 gap-y-3"
@@ -185,7 +185,7 @@ export default function Home() {
 
         {/* On large screens the news column fills the first screen and
             scrolls within itself. */}
-        <div className="lg:flex lg:h-[calc(100svh-4.5rem)] lg:flex-col lg:py-10">
+        <div className="lg:flex lg:h-[calc(100svh-73px)] lg:flex-col lg:py-10">
           <div className="flex min-h-0 flex-1 flex-col rounded-2xl border border-border bg-primary/[0.04] p-5 sm:p-6 dark:bg-primary/[0.06]">
             <div className="flex items-baseline justify-between gap-4">
               <SectionHeading>News</SectionHeading>

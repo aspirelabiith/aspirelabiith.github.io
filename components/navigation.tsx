@@ -46,13 +46,13 @@ export function Navigation() {
   useEffect(() => setMounted(true), []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
-      <nav className="mx-auto flex max-w-[88rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10 py-4">
+    <header className="sticky top-0 z-40 border-b border-border/50 bg-card/80 shadow-lg backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-[88rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-10 py-3 sm:py-4">
         <Link href="/" className="flex items-center gap-3 min-w-0">
-          <span className="h-10 w-10 shrink-0">
+          <span className="h-8 w-8 shrink-0 sm:h-10 sm:w-10">
             <Logo />
           </span>
-          <span className="font-serif text-xl sm:text-2xl tracking-tight leading-none">
+          <span className="font-serif text-lg font-semibold tracking-tight leading-none sm:text-2xl">
             {SITE_CONFIG.name}
           </span>
         </Link>
@@ -103,7 +103,7 @@ export function Navigation() {
                   Pages of the ASPIRE Lab website
                 </SheetDescription>
               </SheetHeader>
-              <ul className="px-6 space-y-1">
+              <ul className="mt-6 space-y-1 px-3">
                 {NAV_ITEMS.map((item) => {
                   const active =
                     item.url === "/"
@@ -115,8 +115,10 @@ export function Navigation() {
                         href={item.url}
                         onClick={() => setMobileMenuOpen(false)}
                         aria-current={active ? "page" : undefined}
-                        className={`block py-2 font-serif text-2xl ${
-                          active ? "text-primary" : "text-foreground"
+                        className={`block rounded-lg px-4 py-3 text-[1.1875rem] font-medium transition-colors ${
+                          active
+                            ? "bg-primary/10 text-primary"
+                            : "text-foreground/80 hover:bg-primary/5 hover:text-primary"
                         }`}
                       >
                         {item.title}

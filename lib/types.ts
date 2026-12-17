@@ -69,6 +69,12 @@ export type Position = {
   link?: string;
   linkText?: string;
   pdf?: string;
+  /** Key terms shown as a label/value list, e.g. ["Stipend", "₹20,000/month"]. */
+  facts?: [string, string][];
+  /** Primary call to action, shown as a button. */
+  apply?: { label: string; href: string };
+  /** Decorative card image, cropped to a fixed frame. */
+  image?: string;
 };
 
 export type Project = {

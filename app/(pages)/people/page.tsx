@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import { createMetadata } from "@/lib/metadata";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
@@ -136,7 +137,7 @@ function Member({
 
 function MemberGrid({ children }: { children: React.ReactNode }) {
   return (
-    <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+    <ul className="mx-auto grid max-w-xs grid-cols-1 gap-5 sm:max-w-none sm:grid-cols-3 lg:grid-cols-4">
       {children}
     </ul>
   );
@@ -144,7 +145,7 @@ function MemberGrid({ children }: { children: React.ReactNode }) {
 
 export default function PeoplePage() {
   return (
-    <>
+    <div className="text-center sm:text-left">
       <PageHeader title="People" />
 
       <section className="mb-20 sm:mb-24">
@@ -156,7 +157,7 @@ export default function PeoplePage() {
                 key={person.name}
                 className="grid gap-8 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-12"
               >
-                <div className="max-w-52 overflow-hidden rounded-xl">
+                <div className="mx-auto w-full max-w-52 overflow-hidden rounded-xl sm:mx-0">
                   <Portrait image={person.image} name={person.name} />
                 </div>
                 <div>
@@ -171,8 +172,12 @@ export default function PeoplePage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 text-[0.9375rem]">
-                    <span className="text-muted-foreground">Email </span>
+                  <p className="mt-6 flex items-center justify-center gap-2 text-[0.9375rem] sm:justify-start">
+                    <Mail
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 text-muted-foreground"
+                    />
+                    <span className="sr-only">Email: </span>
                     {/* Reversed in the source and flipped back by CSS, to deter scrapers. */}
                     <span
                       className="break-all"
@@ -182,7 +187,7 @@ export default function PeoplePage() {
                     </span>
                   </p>
                   <LinkRow
-                    className="mt-2 text-[0.9375rem]"
+                    className="mt-2 justify-center text-[0.9375rem] sm:justify-start"
                     links={[
                       ["Website", person.web],
                       ["Google Scholar", person.scholar],
@@ -321,6 +326,6 @@ export default function PeoplePage() {
           </div>
         </details>
       )}
-    </>
+    </div>
   );
 }

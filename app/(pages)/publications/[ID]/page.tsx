@@ -75,6 +75,11 @@ export default async function PublicationDetailPage({
         <p className="mt-1 text-muted-foreground italic leading-relaxed">
           {publication.venue}
         </p>
+        {publication.doi && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            doi:{publication.doi}
+          </p>
+        )}
         {publication.award && (
           <p className="mt-4 text-primary font-medium">{publication.award}</p>
         )}
@@ -98,7 +103,7 @@ export default async function PublicationDetailPage({
           </section>
 
           {publication.doi && (
-            <p className="mt-12">
+            <p className="mt-12 text-center">
               <a
                 href={`https://doi.org/${publication.doi}`}
                 target="_blank"
@@ -107,22 +112,19 @@ export default async function PublicationDetailPage({
               >
                 Read the paper
               </a>
-              <span className="ml-4 text-sm text-muted-foreground">
-                doi:{publication.doi}
-              </span>
             </p>
           )}
         </div>
 
         {publication.figure && (
-          <figure className="self-start lg:pt-10">
+          <figure className="order-first self-start lg:order-none lg:pt-10">
             {/* eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is */}
             <img
               src={publication.figure}
               alt={`Figure from “${publication.title}”`}
               className="h-auto w-full rounded-lg border border-border bg-white"
             />
-            <figcaption className="mt-2 text-sm text-muted-foreground">
+            <figcaption className="mt-2 text-center text-sm text-muted-foreground">
               Figure from the paper. {figureCredit(publication.doi)}.
             </figcaption>
           </figure>
