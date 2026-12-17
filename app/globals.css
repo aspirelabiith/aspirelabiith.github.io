@@ -252,3 +252,18 @@
     background: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
   }
 }
+
+/* 404 map: the planned route marches toward the wall. */
+@keyframes nf-march {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+.nf-route {
+  animation: nf-march 1.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-route {
+    animation: none;
+  }
+}
