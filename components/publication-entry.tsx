@@ -89,7 +89,7 @@ export function PublicationEntry({
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted-foreground">
           <Authors authors={pub.authors} />
         </p>
-        <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground italic">
+        <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">
           {pub.venue}
         </p>
         {pub.award && (

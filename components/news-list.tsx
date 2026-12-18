@@ -10,7 +10,7 @@ function formatDate(date: string) {
 }
 
 function Title({ item }: { item: NewsItem }) {
-  const text = item.closed ? <s>{item.title}</s> : item.title;
+  const text = item.title;
   if (!item.link) return text;
   const external = item.link.startsWith("http");
   return (
@@ -40,12 +40,20 @@ export function NewsList({
       {items.map((item) => (
         <li
           key={item.id}
-          className={compact ? "entry-card !p-5" : "entry-card"}
+          className={`${compact ? "entry-card !p-5" : "entry-card"} ${
+            item.closed ? "!bg-card/60" : ""
+          }`}
         >
-          <time dateTime={item.date} className="meta block">
-            {formatDate(item.date)}
-            {item.closed && <span className="sr-only"> (closed)</span>}
-          </time>
+          <div className="flex items-center gap-2">
+            <time dateTime={item.date} className="meta">
+              {formatDate(item.date)}
+            </time>
+            {item.closed && (
+              <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-medium uppercase tracking-wide text-muted-foreground">
+                Closed
+              </span>
+            )}
+          </div>
           <div className="mt-1">
             <h3
               className={`font-display leading-snug ${

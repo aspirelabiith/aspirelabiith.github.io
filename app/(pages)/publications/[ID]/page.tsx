@@ -72,7 +72,7 @@ export default async function PublicationDetailPage({
           {publication.title}
         </h1>
         <p className="mt-6 text-lg leading-relaxed">{publication.authors}</p>
-        <p className="mt-1 text-muted-foreground italic leading-relaxed">
+        <p className="mt-1 text-muted-foreground leading-relaxed">
           {publication.venue}
         </p>
         {publication.doi && (

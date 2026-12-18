@@ -26,7 +26,7 @@ export function SectionHeading({
   return (
     <h2
       id={id}
-      className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight mb-6 sm:mb-8"
+      className="font-display text-2xl sm:text-[1.75rem] font-normal tracking-tight mb-6 sm:mb-8 before:mb-3 before:block before:h-[3px] before:w-8 before:rounded-full before:bg-primary before:content-['']"
     >
       {children}
     </h2>

@@ -14,6 +14,7 @@ import {
   BookOpen,
   Briefcase,
   MapPin,
+  ArrowRight,
   Drone,
   Footprints,
   PersonStanding,
@@ -200,10 +201,10 @@ export default function Home() {
                 .
               </p>
             </div>
-            <div className="flex flex-1 items-center justify-center py-8 lg:py-0">
+            <div className="flex flex-1 items-center py-8 lg:py-0">
               <nav
                 aria-label="Explore the lab"
-                className="flex flex-wrap justify-center gap-x-8 gap-y-3"
+                className="flex flex-wrap gap-3"
               >
                 {QUICK_LINKS.map(({ href, title, Icon }) => (
                   <Link
@@ -235,6 +236,18 @@ export default function Home() {
                 </div>
                 <ScrollPanel className="thin-scroll lg:-mr-3 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:pr-3 lg:pb-1">
                   <NewsList items={latestNews} compact />
+                  <div className="mt-5 flex justify-center">
+                    <Link
+                      href="/news"
+                      className="group inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      See all news
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="h-4 w-4 text-primary transition-[color,translate] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-colors"
+                      />
+                    </Link>
+                  </div>
                 </ScrollPanel>
               </div>
             </div>
@@ -295,21 +308,24 @@ export default function Home() {
             </div>
             <ul className="grid gap-6 md:grid-cols-2">
               {recentPublications.map((pub) => (
-                <li key={pub.id} className="entry-card bg-card">
+                <li
+                  key={pub.id}
+                  className="group entry-card flex flex-col bg-card"
+                >
                   {/* A paper without a figure gets a text-only card, not a grey box. */}
                   {pub.figure && (
                     <Link
                       href={`/publications/${pub.id}`}
                       tabIndex={-1}
                       aria-hidden="true"
-                      className="mb-5 block"
+                      className="mb-5 block overflow-hidden rounded-lg border border-border bg-white"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- static export serves the file as is */}
                       <img
                         src={pub.figure}
                         alt=""
                         loading="lazy"
-                        className="aspect-[16/9] w-full rounded-lg border border-border bg-white object-cover"
+                        className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none"
                       />
                     </Link>
                   )}
@@ -322,12 +338,24 @@ export default function Home() {
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                     <Authors authors={pub.authors} />
                   </p>
-                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed italic">
+                  <p className="mt-auto pt-4 text-sm leading-relaxed text-muted-foreground">
                     {pub.venue}
                   </p>
                 </li>
               ))}
             </ul>
+            <div className="mt-10 flex justify-center">
+              <Link
+                href="/publications"
+                className="group inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-200 hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                See all publications
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 text-primary transition-[color,translate] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-foreground motion-reduce:transition-colors"
+                />
+              </Link>
+            </div>
           </div>
         </section>
       )}
