@@ -8,7 +8,7 @@ import type { Position } from "@/lib/types";
 export const metadata = createMetadata({
   title: "Open Positions",
   description:
-    "Join ASPIRE Lab at IIT Hyderabad. We are recruiting PhD students, postdoctoral researchers, and research assistants for cutting-edge robotics and autonomous systems research. Explore current openings and application details.",
+    "Join ASPIRE Lab at IIT Hyderabad. Current openings for PhD students, postdocs and research assistants in robotics and autonomous systems.",
   keywords: [
     "robotics PhD positions",
     "IIT Hyderabad jobs",
@@ -20,6 +20,7 @@ export const metadata = createMetadata({
     "robotics laboratory jobs",
   ],
   path: "/positions",
+  image: "positions",
 });
 
 export default function PositionsPage() {

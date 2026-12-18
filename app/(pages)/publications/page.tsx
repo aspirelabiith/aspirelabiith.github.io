@@ -7,7 +7,7 @@ import { PublicationEntry } from "@/components/publication-entry";
 export const metadata = createMetadata({
   title: "Publications & Patents",
   description:
-    "Browse research publications, conference papers, and patents from ASPIRE Lab at IIT Hyderabad. Our work covers robotics, autonomous systems, deep learning, computer vision, and control systems published in top-tier conferences and journals.",
+    "Journal papers, conference papers and patents from ASPIRE Lab, IIT Hyderabad, in robotics, autonomous systems, learning and control.",
   keywords: [
     "robotics publications",
     "research papers",
@@ -18,6 +18,7 @@ export const metadata = createMetadata({
     "robotics research",
   ],
   path: "/publications",
+  image: "publications",
 });
 
 export default function PublicationsPage() {

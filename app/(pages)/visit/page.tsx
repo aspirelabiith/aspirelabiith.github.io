@@ -14,6 +14,7 @@ export const metadata = createMetadata({
     "How to find and contact ASPIRE Lab: C-205, MAE Block, Department of Artificial Intelligence, IIT Hyderabad, Kandi, Sangareddy, Telangana.",
   keywords: ["visit", "contact", "location", "address", "IITH campus"],
   path: "/visit",
+  image: "visit",
 });
 
 const ADDRESS_LINES = Object.values(SITE_CONFIG.address);

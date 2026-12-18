@@ -9,6 +9,7 @@ export const metadata = createMetadata({
     "Latest news, publications, awards, and opportunities from ASPIRE Lab at IIT Hyderabad.",
   keywords: ["ASPIRE Lab news", "robotics lab updates", "IIT Hyderabad news"],
   path: "/news",
+  image: "news",
 });
 
 export default function NewsPage() {

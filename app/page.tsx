@@ -25,7 +25,7 @@ import {
 export const metadata = createMetadata({
   title: "ASPIRE Lab - Autonomous Systems Research at IIT Hyderabad",
   description:
-    "ASPIRE Lab (Autonomous Systems, Perception, Intelligence, Robotics, and Exploration) at Indian Institute of Technology Hyderabad advances autonomous robotic systems with perception, learning, and intelligent decision-making. Research includes aerial drones, quadruped robots, humanoid robots, and underwater robots using deep reinforcement learning and robot vision.",
+    "ASPIRE Lab at IIT Hyderabad builds autonomous robots that perceive, learn and decide: aerial drones, quadrupeds, humanoids and underwater vehicles.",
   keywords: [
     "robotics research lab",
     "autonomous systems IIT Hyderabad",

@@ -1,5 +1,18 @@
 import { Metadata } from "next";
 import { SITE_CONFIG } from "./constants";
+import { cardFor, ogImagePath } from "./og-cards";
+
+/** og:image and twitter:image entries for a social card. */
+export function socialImages(key: string) {
+  const image = {
+    url: ogImagePath(key),
+    width: 1200,
+    height: 630,
+    type: "image/png",
+    alt: cardFor(key)?.alt ?? SITE_CONFIG.name,
+  };
+  return { openGraph: [image], twitter: [image] };
+}
 
 export function createMetadata({
   title,
@@ -7,13 +20,17 @@ export function createMetadata({
   keywords = [],
   type = "website",
   path = "",
+  image = "home",
 }: {
   title: string;
   description: string;
   keywords?: string[];
   type?: "website" | "article";
   path?: string;
+  /** Key of the social card in lib/og-cards.ts. */
+  image?: string;
 }): Metadata {
+  const images = socialImages(image);
   const baseKeywords = [
     "robotics research",
     "autonomous systems",
@@ -50,11 +67,13 @@ export function createMetadata({
       url,
       siteName: `${SITE_CONFIG.name} - ${SITE_CONFIG.institution}`,
       locale: "en_IN",
+      images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
+      images: images.twitter,
     },
   };
 }
@@ -108,11 +127,13 @@ export const ROOT_METADATA: Metadata = {
     siteName: `${SITE_CONFIG.name} - ${SITE_CONFIG.institution}`,
     title: `${SITE_CONFIG.name} - Robotics Research Lab at ${SITE_CONFIG.institution}`,
     description: `${SITE_CONFIG.fullName} at IIT Hyderabad. Leading research in autonomous robots, AI, and intelligent systems.`,
+    images: socialImages("home").openGraph,
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_CONFIG.name} - ${SITE_CONFIG.institution}`,
     description: `${SITE_CONFIG.fullName} at IIT Hyderabad`,
+    images: socialImages("home").twitter,
   },
   robots: {
     index: true,

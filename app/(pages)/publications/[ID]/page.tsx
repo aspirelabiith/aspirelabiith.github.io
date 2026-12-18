@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publications } from "@/data/publications";
 import { figureCredit } from "@/lib/publications";
+import { socialImages } from "@/lib/metadata";
+import { pubCardKey } from "@/lib/og-cards";
 import {
   citationMeta,
   publicationJsonLd,
@@ -31,11 +33,11 @@ export async function generateMetadata({
   }
 
   const url = publicationUrl(publication);
+  const images = socialImages(pubCardKey(publication.id));
   const description = snippet(
     publication.abstract?.replace(/^Abstract[—–-]\s*/i, "") ||
       `${publication.title}, by ${publication.authors}. ${publication.venue}.`,
   );
-  const images = publication.figure ? [publication.figure] : undefined;
   return {
     title: publication.title,
     description,
@@ -45,13 +47,13 @@ export async function generateMetadata({
       description,
       type: "article",
       url,
-      images,
+      images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: publication.title,
       description,
-      images,
+      images: images.twitter,
     },
     other: citationMeta(publication),
   };

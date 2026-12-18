@@ -18,7 +18,7 @@ import { LinkRow, ObfuscatedEmail } from "@/components/contact";
 export const metadata = createMetadata({
   title: "Research Team",
   description:
-    "Meet the ASPIRE Lab research team at IIT Hyderabad. Our team includes faculty members, PhD students, Masters students, and undergraduate researchers working on autonomous robotics, AI, and machine learning.",
+    "Meet the ASPIRE Lab team at IIT Hyderabad: faculty, PhD, Masters and undergraduate researchers working on autonomous robotics and AI.",
   keywords: [
     "robotics research team",
     "IIT Hyderabad faculty",
@@ -27,6 +27,7 @@ export const metadata = createMetadata({
     "robotics laboratory",
   ],
   path: "/people",
+  image: "people",
 });
 
 function getInitials(name: string) {

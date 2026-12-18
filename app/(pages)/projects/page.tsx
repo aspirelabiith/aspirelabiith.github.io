@@ -6,7 +6,7 @@ import { Project } from "@/lib/types";
 export const metadata = createMetadata({
   title: "Research Projects",
   description:
-    "Explore current and completed research projects at ASPIRE Lab, IIT Hyderabad. Our projects span autonomous robotics, drone systems, deep learning, computer vision, and intelligent control systems funded by leading agencies.",
+    "Current and completed research projects at ASPIRE Lab, IIT Hyderabad, in UAVs, humanoid robots, construction automation and intelligent control.",
   keywords: [
     "robotics projects",
     "autonomous systems research",
@@ -17,6 +17,7 @@ export const metadata = createMetadata({
     "research grants",
   ],
   path: "/projects",
+  image: "projects",
 });
 
 /* "Feb 2025 - Ongoing" reads "Since Feb 2025"; "2019 - 2024" stays a range. */
