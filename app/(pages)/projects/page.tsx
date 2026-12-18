@@ -4,7 +4,7 @@ import { currentProjects, completedProjects } from "@/data/projects";
 import { Project } from "@/lib/types";
 
 export const metadata = createMetadata({
-  title: "Research Projects - ASPIRE Lab IIT Hyderabad",
+  title: "Research Projects",
   description:
     "Explore current and completed research projects at ASPIRE Lab, IIT Hyderabad. Our projects span autonomous robotics, drone systems, deep learning, computer vision, and intelligent control systems funded by leading agencies.",
   keywords: [

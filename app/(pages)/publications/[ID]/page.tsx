@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publications } from "@/data/publications";
 import { figureCredit } from "@/lib/publications";
+import {
+  citationMeta,
+  publicationJsonLd,
+  publicationUrl,
+  snippet,
+} from "@/lib/seo";
 
 export async function generateStaticParams() {
   return publications.map((pub) => ({
@@ -20,27 +26,34 @@ export async function generateMetadata({
 
   if (!publication) {
     return {
-      title: "Publication Not Found - ASPIRE Lab",
+      title: "Publication not found",
     };
   }
 
+  const url = publicationUrl(publication);
+  const description = snippet(
+    publication.abstract?.replace(/^Abstract[—–-]\s*/i, "") ||
+      `${publication.title}, by ${publication.authors}. ${publication.venue}.`,
+  );
+  const images = publication.figure ? [publication.figure] : undefined;
   return {
-    title: `${publication.title} - ASPIRE Lab IIT Hyderabad`,
-    description:
-      publication.abstract ||
-      `Research publication by ${publication.authors} at ${publication.venue}`,
-    keywords: [
-      "robotics research",
-      "research paper",
-      "ASPIRE Lab",
-      "IIT Hyderabad",
-      publication.venue,
-    ],
+    title: publication.title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
       title: publication.title,
-      description: publication.abstract || `Research by ${publication.authors}`,
+      description,
       type: "article",
+      url,
+      images,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: publication.title,
+      description,
+      images,
+    },
+    other: citationMeta(publication),
   };
 }
 
@@ -60,6 +73,15 @@ export default async function PublicationDetailPage({
 
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(publicationJsonLd(publication)).replace(
+            /</g,
+            "\\u003c",
+          ),
+        }}
+      />
       <Link
         href="/publications"
         className="text-sm text-muted-foreground hover:text-foreground transition-colors"

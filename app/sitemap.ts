@@ -1,54 +1,36 @@
 import { MetadataRoute } from "next";
-import { publications } from "../data/publications";
+import { publications } from "@/data/publications";
+import { newsItems } from "@/data/news";
 import { SITE_CONFIG } from "@/lib/constants";
+import { publicationUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+/* Google ignores changefreq and priority, and distrusts a lastmod that
+   changes on every build, so only real content dates are given. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const publicationUrls = publications.map((pub) => ({
-    url: `${SITE_CONFIG.baseUrl}/publications/${pub.id}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
+  const latestNews = newsItems
+    .map((item) => new Date(item.date))
+    .filter((d) => !Number.isNaN(d.getTime()))
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+
+  const pages = [
+    "",
+    "/people",
+    "/publications",
+    "/projects",
+    "/positions",
+    "/news",
+    "/visit",
+  ].map((path) => ({
+    url: `${SITE_CONFIG.baseUrl}${path}`,
+    ...(latestNews && (path === "" || path === "/news")
+      ? { lastModified: latestNews }
+      : {}),
   }));
 
   return [
-    {
-      url: SITE_CONFIG.baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_CONFIG.baseUrl}/people`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_CONFIG.baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_CONFIG.baseUrl}/publications`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_CONFIG.baseUrl}/positions`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_CONFIG.baseUrl}/visit`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    ...publicationUrls,
+    ...pages,
+    ...publications.map((pub) => ({ url: publicationUrl(pub) })),
   ];
 }

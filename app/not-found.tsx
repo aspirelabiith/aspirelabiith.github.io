@@ -6,6 +6,7 @@ import { RouteLine } from "@/components/route-line";
 export const metadata: Metadata = {
   title: "Page not found",
   robots: { index: false },
+  alternates: { canonical: null },
 };
 
 const LINKS = [

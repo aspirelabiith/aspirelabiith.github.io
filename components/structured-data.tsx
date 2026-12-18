@@ -59,7 +59,7 @@ export function StructuredData() {
       name: "Research Publications",
     },
     sameAs: ["https://github.com/aspirelabiith"],
-    affiliation: [
+    memberOf: [
       {
         "@type": "Organization",
         name: "Department of Artificial Intelligence",
@@ -92,31 +92,6 @@ export function StructuredData() {
     inLanguage: "en-IN",
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "IIT Hyderabad",
-        item: "https://www.iith.ac.in",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Artificial Intelligence",
-        item: "https://ai.iith.ac.in",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: "ASPIRE Lab",
-        item: SITE_CONFIG.baseUrl,
-      },
-    ],
-  };
-
   return (
     <>
       <script
@@ -129,12 +104,6 @@ export function StructuredData() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(websiteSchema),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
         }}
       />
     </>

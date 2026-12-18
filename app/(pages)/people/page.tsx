@@ -16,7 +16,7 @@ import { Disclosure } from "@/components/disclosure";
 import { LinkRow, ObfuscatedEmail } from "@/components/contact";
 
 export const metadata = createMetadata({
-  title: "Research Team - ASPIRE Lab IIT Hyderabad",
+  title: "Research Team",
   description:
     "Meet the ASPIRE Lab research team at IIT Hyderabad. Our team includes faculty members, PhD students, Masters students, and undergraduate researchers working on autonomous robotics, AI, and machine learning.",
   keywords: [

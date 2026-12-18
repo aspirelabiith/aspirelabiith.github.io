@@ -26,7 +26,15 @@ export function createMetadata({
     "research laboratory India",
   ];
 
-  const url = path ? `${SITE_CONFIG.baseUrl}${path}` : SITE_CONFIG.baseUrl;
+  const url =
+    path && path !== "/"
+      ? `${SITE_CONFIG.baseUrl}${path}`
+      : SITE_CONFIG.baseUrl;
+  // The <title> gets the brand from the root layout's template; social cards
+  // have no template, so they carry it themselves.
+  const socialTitle = title.includes(SITE_CONFIG.name)
+    ? title
+    : `${title} | ${SITE_CONFIG.name}, ${SITE_CONFIG.institution}`;
 
   return {
     title,
@@ -36,7 +44,7 @@ export function createMetadata({
       canonical: url,
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       type,
       url,
@@ -45,7 +53,7 @@ export function createMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
     },
   };

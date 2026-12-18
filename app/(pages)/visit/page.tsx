@@ -9,7 +9,7 @@ import { faculty } from "@/data/people";
 import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata = createMetadata({
-  title: "Visit - ASPIRE Lab IIT Hyderabad",
+  title: "Visit",
   description:
     "How to find and contact ASPIRE Lab: C-205, MAE Block, Department of Artificial Intelligence, IIT Hyderabad, Kandi, Sangareddy, Telangana.",
   keywords: ["visit", "contact", "location", "address", "IITH campus"],

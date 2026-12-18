@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/page-wrapper";
 import { NewsList } from "@/components/news-list";
 
 export const metadata = createMetadata({
-  title: "News - ASPIRE Lab IIT Hyderabad",
+  title: "News",
   description:
     "Latest news, publications, awards, and opportunities from ASPIRE Lab at IIT Hyderabad.",
   keywords: ["ASPIRE Lab news", "robotics lab updates", "IIT Hyderabad news"],
