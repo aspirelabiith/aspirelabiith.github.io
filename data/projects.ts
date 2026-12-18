@@ -3,6 +3,13 @@ import { Project } from "../lib/types";
 const currentProjects: Project[] = [
   {
     title:
+      "Mathematical Modelling, Simulation and Resonance Studies of Payload Dampening System in UAV",
+    pi: "R Prasanth Kumar",
+    coPi: "B Venkatesham",
+    duration: "Nov 2026 - Ongoing",
+  },
+  {
+    title:
       "Multi-Robot Construction Automation with a Unified Monitoring and Control Platform - Phase 1",
     pi: "R Prasanth Kumar",
     duration: "Oct 2026 - Ongoing",
