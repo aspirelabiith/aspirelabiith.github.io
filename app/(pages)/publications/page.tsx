@@ -8,6 +8,8 @@ export const metadata = createMetadata({
   title: "Publications & Patents",
   description:
     "Journal papers, conference papers and patents from ASPIRE Lab, IIT Hyderabad, in robotics, autonomous systems, learning and control.",
+  socialDescription:
+    "Journal papers, conference papers and patents in robotics, autonomous systems, learning and control.",
   keywords: [
     "robotics publications",
     "research papers",

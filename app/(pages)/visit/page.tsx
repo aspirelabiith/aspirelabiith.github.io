@@ -12,6 +12,8 @@ export const metadata = createMetadata({
   title: "Visit",
   description:
     "How to find and contact ASPIRE Lab: C-205, MAE Block, Department of Artificial Intelligence, IIT Hyderabad, Kandi, Sangareddy, Telangana.",
+  socialDescription:
+    "Find ASPIRE Lab at C-205, MAE Block, IIT Hyderabad, Kandi, Sangareddy, Telangana.",
   keywords: ["visit", "contact", "location", "address", "IITH campus"],
   path: "/visit",
   image: "visit",

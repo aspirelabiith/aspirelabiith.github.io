@@ -9,6 +9,8 @@ export const metadata = createMetadata({
   title: "Open Positions",
   description:
     "Join ASPIRE Lab at IIT Hyderabad. Current openings for PhD students, postdocs and research assistants in robotics and autonomous systems.",
+  socialDescription:
+    "Openings for PhD students, postdocs and research assistants in robotics and autonomous systems at IIT Hyderabad.",
   keywords: [
     "robotics PhD positions",
     "IIT Hyderabad jobs",

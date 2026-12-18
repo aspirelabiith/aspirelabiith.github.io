@@ -19,6 +19,8 @@ export const metadata = createMetadata({
   title: "Research Team",
   description:
     "Meet the ASPIRE Lab team at IIT Hyderabad: faculty, PhD, Masters and undergraduate researchers working on autonomous robotics and AI.",
+  socialDescription:
+    "Faculty, PhD, Masters and undergraduate researchers working on autonomous robotics and AI at IIT Hyderabad.",
   keywords: [
     "robotics research team",
     "IIT Hyderabad faculty",

@@ -14,6 +14,9 @@ export function socialImages(key: string) {
   return { openGraph: [image], twitter: [image] };
 }
 
+/** og:site_name, shown above the title in Discord and other previews. */
+export const SITE_NAME = `${SITE_CONFIG.name} - ${SITE_CONFIG.institution}`;
+
 export function createMetadata({
   title,
   description,
@@ -21,9 +24,13 @@ export function createMetadata({
   type = "website",
   path = "",
   image = "home",
+  socialDescription,
 }: {
   title: string;
+  /** For search results: up to about 155 characters. */
   description: string;
+  /** For link previews, which cut off at about 125 characters. */
+  socialDescription?: string;
   keywords?: string[];
   type?: "website" | "article";
   path?: string;
@@ -62,17 +69,17 @@ export function createMetadata({
     },
     openGraph: {
       title: socialTitle,
-      description,
+      description: socialDescription ?? description,
       type,
       url,
-      siteName: `${SITE_CONFIG.name} - ${SITE_CONFIG.institution}`,
+      siteName: SITE_NAME,
       locale: "en_IN",
       images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
-      description,
+      description: socialDescription ?? description,
       images: images.twitter,
     },
   };

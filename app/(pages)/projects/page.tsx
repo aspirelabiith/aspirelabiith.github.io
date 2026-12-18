@@ -7,6 +7,8 @@ export const metadata = createMetadata({
   title: "Research Projects",
   description:
     "Current and completed research projects at ASPIRE Lab, IIT Hyderabad, in UAVs, humanoid robots, construction automation and intelligent control.",
+  socialDescription:
+    "Current and completed projects in UAVs, humanoid robots, construction automation and intelligent control.",
   keywords: [
     "robotics projects",
     "autonomous systems research",

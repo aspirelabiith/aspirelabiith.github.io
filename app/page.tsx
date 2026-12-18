@@ -26,6 +26,8 @@ export const metadata = createMetadata({
   title: "ASPIRE Lab - Autonomous Systems Research at IIT Hyderabad",
   description:
     "ASPIRE Lab at IIT Hyderabad builds autonomous robots that perceive, learn and decide: aerial drones, quadrupeds, humanoids and underwater vehicles.",
+  socialDescription:
+    "Autonomous robots that perceive, learn and decide: drones, quadrupeds, humanoids and underwater vehicles at IIT Hyderabad.",
   keywords: [
     "robotics research lab",
     "autonomous systems IIT Hyderabad",

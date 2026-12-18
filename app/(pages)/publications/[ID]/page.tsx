@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { publications } from "@/data/publications";
 import { figureCredit } from "@/lib/publications";
-import { socialImages } from "@/lib/metadata";
+import { SITE_NAME, socialImages } from "@/lib/metadata";
 import { pubCardKey } from "@/lib/og-cards";
 import {
   citationMeta,
@@ -34,25 +34,30 @@ export async function generateMetadata({
 
   const url = publicationUrl(publication);
   const images = socialImages(pubCardKey(publication.id));
-  const description = snippet(
+  const summary =
     publication.abstract?.replace(/^Abstract[—–-]\s*/i, "") ||
-      `${publication.title}, by ${publication.authors}. ${publication.venue}.`,
-  );
+    `${publication.title}, by ${publication.authors}. ${publication.venue}.`;
+  const description = snippet(summary);
+  // Link previews cut off at about 125 characters.
+  const socialDescription = snippet(summary, 125);
   return {
-    title: publication.title,
+    // Paper titles are already long; the site suffix would only be cut off.
+    title: { absolute: publication.title },
     description,
     alternates: { canonical: url },
     openGraph: {
       title: publication.title,
-      description,
+      description: socialDescription,
       type: "article",
       url,
+      siteName: SITE_NAME,
+      locale: "en_IN",
       images: images.openGraph,
     },
     twitter: {
       card: "summary_large_image",
       title: publication.title,
-      description,
+      description: socialDescription,
       images: images.twitter,
     },
     other: citationMeta(publication),
